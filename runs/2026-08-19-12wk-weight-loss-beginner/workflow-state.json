@@ -1,0 +1,129 @@
+{
+  "runId": "2026-08-19-12wk-weight-loss-beginner",
+  "input": "Build me a 12 week weight lose programm. I'm begginer, trayn 2 days/week, 90 minutes session. I can access gym near my house wi whole required equipment. My goal is to lose 10 kilogramms. My location Vilnius, starting 2026-09-07",
+  "requirements": {
+    "status": "done",
+    "path": "requirements.md"
+  },
+  "plan": {
+    "status": "done",
+    "goalType": "hybrid",
+    "splitPlanner": "hybrid-split-planner"
+  },
+  "groupA": {
+    "split-planner": {
+      "variant": "hybrid",
+      "status": "done",
+      "path": "split-plan.md",
+      "attempts": 1
+    },
+    "weather": {
+      "status": "done",
+      "path": "weather-outlook.md",
+      "attempts": 1
+    }
+  },
+  "groupB": {
+    "exercise-selector": {
+      "status": "done",
+      "path": "exercise-plan.md",
+      "attempts": 1
+    },
+    "progression-planner": {
+      "status": "done",
+      "path": "progression-plan.md",
+      "attempts": 1
+    },
+    "nutrition-advisor": {
+      "status": "done",
+      "path": "nutrition-notes.md",
+      "attempts": 1
+    }
+  },
+  "groupC": {
+    "warmup-recovery-planner": {
+      "status": "done",
+      "path": "warmup-recovery-plan.md",
+      "attempts": 1
+    },
+    "volume-aggregator": {
+      "status": "done",
+      "path": "volume-summary.md",
+      "attempts": 1
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "path": "validation-report.md",
+    "attempts": 3,
+    "failingGates": [],
+    "retryCounters": {
+      "progression-plan.md::gate1": 2,
+      "volume-summary.md::gate1": 2
+    },
+    "nonBlockingObservations": [
+      "exercise-plan.md still shows 3 sets on Day 1 primary lifts (stale) while progression-plan.md's holistic fix now fixes those at 2 sets every week; program-builder instructed to defer to progression-plan.md's numbers as authoritative.",
+      "progression-plan.md's relative training-load index bakes in subjective RPE/load judgments not independently re-derivable from raw kg/rep primitives (corroborated instead via an objective cardio-minutes cross-check)."
+    ]
+  },
+  "programDraft": {
+    "status": "not_started"
+  },
+  "approval": {
+    "status": "approved"
+  },
+  "finalOutput": {
+    "status": "done",
+    "paths": ["fitness-program.html", "fitness-program.md"]
+  },
+  "artifacts": {
+    "requirements.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:07:45.224Z"
+    },
+    "split-plan.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:08:45.587Z"
+    },
+    "weather-outlook.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:09:50.279Z"
+    },
+    "nutrition-notes.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:11:06.024Z"
+    },
+    "progression-plan.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:30:32.378Z"
+    },
+    "exercise-plan.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:12:50.497Z"
+    },
+    "warmup-recovery-plan.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:13:54.583Z"
+    },
+    "volume-summary.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:32:07.552Z"
+    },
+    "validation-report.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:35:32.533Z"
+    },
+    "program-draft.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:37:48.181Z"
+    },
+    "fitness-program.md": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:40:50.063Z"
+    },
+    "fitness-program.html": {
+      "status": "done",
+      "writtenAt": "2026-08-19T08:41:55.029Z"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Warm-up & recovery plan
+
+## Day 1 — Upper body (push emphasis)
+Warm-up: 5 min easy cardio (bike, rower, or brisk walk) to raise core temperature. Band pull-aparts 2x15 and arm circles (forward/backward) 2x10 each direction to open the shoulders. Scapular push-ups 2x10 and wall slides 2x10 to prime shoulder-blade control before pressing. Finish with 2 progressively heavier ramp-up sets of Barbell Bench Press (empty bar/light plates, 8–10 reps) before working sets, then a light ramp-up set of Barbell Overhead Press before its working weight.
+Post-session recovery: 3–5 min easy cardio cool-down. Static stretches for chest (doorway pec stretch), front shoulders, and triceps, 30s per side x2. Optional foam rolling of pecs and lats. Rehydrate and get a protein-containing meal/snack within 1–2 hours.
+
+## Day 2 — Lower body (quad emphasis)
+Warm-up: 5 min easy cardio (bike or incline treadmill walk). Hip and ankle mobility: leg swings (front-to-back and side-to-side) 2x10/leg, ankle circles 2x10/side, and bodyweight squats 2x10 to groove the squat pattern. Walking bodyweight lunges 1x10/leg to prep the unilateral lunge work later in the session. Ramp-up sets: 2 progressively heavier warm-up sets on Barbell Full Squat (empty bar, then a moderate load, 8–10 reps) before the 4x8 working sets.
+Post-session recovery: 3–5 min easy cardio cool-down. Static stretches for quads (standing quad stretch), hip flexors, and calves, 30s per side x2. Optional foam rolling of quads and IT band. Rehydrate and prioritize a protein + carbohydrate meal within 1–2 hours to support recovery from the heavy compound work.
+
+## Day 3 — Upper body (pull emphasis)
+Warm-up: 5 min easy cardio. Band pull-aparts 2x15 and scapular retractions 2x10 to activate the mid-back before rowing. Thoracic spine rotations (open-book stretch) 2x8/side for upper-back mobility. Light activation set of Wide-Grip Lat Pulldown (very light weight, 12–15 reps) to groove the pulling pattern, followed by 1–2 ramp-up sets of Barbell Bent-Over Row (light load, 8–10 reps) before working sets.
+Post-session recovery: 3–5 min easy cardio cool-down. Static stretches for lats (overhead side-bend stretch), rear shoulders, and biceps/forearms, 30s per side x2. Optional foam rolling of lats and upper back. Rehydrate and get a protein-containing meal/snack within 1–2 hours.
+
+## Day 4 — Lower body (hip-hinge emphasis)
+Warm-up: 5 min easy cardio. Hip-hinge pattern priming: glute bridges 2x12 and a bodyweight hip-hinge drill (broomstick-cued Romanian-deadlift-style hinge, hands tracing down the thighs) 2x10 to groove the hinge pattern before loading the deadlift. Hamstring and hip-flexor dynamic stretches (leg swings, walking knee hugs) 2x8/side. Ankle mobility (calf/ankle rocks) 2x10 to prep for calf raises later. Ramp-up sets: 3 progressively heavier warm-up sets on Barbell Deadlift (empty bar/light plates for 8 reps, then a moderate load for 5 reps, then a near-working load for 2–3 reps) before the heavier 4x6 top sets, plus one light hamstring-activation set of Machine Leg Flexion (light weight, 12–15 reps) to prime the hamstrings before its working sets.
+Post-session recovery: 3–5 min easy cardio cool-down. Static stretches for hamstrings, glutes, and calves, 30s per side x2. Optional foam rolling of hamstrings and glutes. Rehydrate and prioritize a protein + carbohydrate meal within 1–2 hours — this is the heaviest lower-body day of the week.

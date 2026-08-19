@@ -1,0 +1,31 @@
+{
+  "runId": "2026-09-07-5k-endurance",
+  "input": "original-request.md",
+  "requirements": { "status": "done", "path": "requirements.md" },
+  "groupA": {
+    "split-planner": { "variant": "endurance", "status": "done", "path": "split-plan.md", "attempts": 1 },
+    "weather": { "status": "done", "path": "weather-outlook.md", "attempts": 1 }
+  },
+  "groupB": {
+    "exercise-selector": { "status": "done", "path": "exercise-plan.md", "attempts": 3 },
+    "progression-planner": { "status": "done", "path": "progression-plan.md", "attempts": 2 },
+    "nutrition-advisor": { "status": "done", "path": "nutrition-notes.md", "attempts": 1 }
+  },
+  "groupC": {
+    "warmup-recovery-planner": { "status": "done", "path": "warmup-recovery-plan.md", "attempts": 1 },
+    "volume-aggregator": { "status": "done", "path": "volume-summary.md", "attempts": 2 }
+  },
+  "validation": {
+    "status": "passed",
+    "attempts": 3,
+    "path": "validation-report.md",
+    "history": [
+      { "attempt": 1, "result": "PASS", "note": "Clean pass. Validator (pre-recomputation-mandate) surfaced two non-blocking observations but trusted the artifacts' own stated percentages for gate 6." },
+      { "attempt": 2, "result": "FAIL", "gates_failed": ["6. Safe progression"], "note": "Re-validated under the new mandatory-independent-recomputation rule (CLAUDE.md rule 12). Recomputing Day 3's real interval distance per week from exercise-plan.md's own rep/distance table showed real +20-33% week-over-week jumps on several transitions -- a genuine defect the original 'clean pass' had missed by trusting progression-plan.md's abstract load-index percentages instead of recomputing from primitives." },
+      { "attempt": 3, "result": "PASS", "note": "exercise-selector rebuilt Day 3 to hold interval distance exactly flat every week (5x800m = 4,000m, always), carrying all progression through pace and recovery-jog trimming instead; progression-plan.md and volume-summary.md rewritten to match with real, independently-recomputable numbers. Re-validated with full independent recomputation; confirmed PASS." }
+    ]
+  },
+  "programDraft": { "status": "done", "path": "program-draft.md", "attempts": 2 },
+  "approval": { "status": "approved" },
+  "finalOutput": { "status": "done", "paths": ["fitness-program.html", "fitness-program.md"] }
+}

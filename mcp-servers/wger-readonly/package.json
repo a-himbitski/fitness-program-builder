@@ -1,0 +1,15 @@
+{
+  "name": "wger-readonly-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "In-repo, genuinely keyless MCP server exposing wger's public read-only exercise-discovery endpoints (search_exercises, get_exercise_details, list_muscles, list_equipment). See README.md in this folder for why this exists instead of a published wger MCP package.",
+  "main": "index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.23.8"
+  }
+}

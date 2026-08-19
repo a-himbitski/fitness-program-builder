@@ -1,0 +1,9 @@
+# This folder's own dependency install — already covered by the repo's
+# root .gitignore, but kept here too since this is a semi-standalone
+# package (its own package.json/package-lock.json). package-lock.json
+# itself IS committed (reproducible installs); only the installed
+# packages are excluded.
+node_modules/
+
+# npm debug/log noise
+npm-debug.log*

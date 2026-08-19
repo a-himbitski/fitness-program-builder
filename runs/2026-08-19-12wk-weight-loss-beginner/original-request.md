@@ -1,0 +1,1 @@
+Build me a 12 week weight lose programm. I'm begginer, trayn 2 days/week, 90 minutes session. I can access gym near my house wi whole required equipment. My goal is to lose 10 kilogramms. My location Vilnius, starting 2026-09-07

@@ -1,0 +1,31 @@
+{
+  "runId": "2026-09-01-hypertrophy-strength",
+  "input": "original-request.md",
+  "requirements": { "status": "done", "path": "requirements.md" },
+  "groupA": {
+    "split-planner": { "variant": "strength", "status": "done", "path": "split-plan.md", "attempts": 1 },
+    "weather": { "status": "done", "path": "weather-outlook.md", "attempts": 1 }
+  },
+  "groupB": {
+    "exercise-selector": { "status": "done", "path": "exercise-plan.md", "attempts": 3 },
+    "progression-planner": { "status": "done", "path": "progression-plan.md", "attempts": 1 },
+    "nutrition-advisor": { "status": "done", "path": "nutrition-notes.md", "attempts": 1 }
+  },
+  "groupC": {
+    "warmup-recovery-planner": { "status": "done", "path": "warmup-recovery-plan.md", "attempts": 3 },
+    "volume-aggregator": { "status": "done", "path": "volume-summary.md", "attempts": 3 }
+  },
+  "validation": {
+    "status": "passed",
+    "attempts": 3,
+    "path": "validation-report.md",
+    "history": [
+      { "attempt": 1, "result": "FAIL", "gates_failed": ["2. No duplicate primary lift"], "note": "exercise-selector used Barbell Back Squat as the primary lift on both Day 2 and Day 4." },
+      { "attempt": 2, "result": "PASS", "note": "exercise-selector changed Day 4's primary lift to Barbell Deadlift; warmup-recovery-planner and volume-aggregator regenerated the downstream artifacts that depended on Day 4's exercise selection." },
+      { "attempt": 3, "result": "PASS", "note": "Re-ran exercise-selector to ground exercise-plan.md in real wger exercise data (per the added wger MCP); several exercises were renamed/re-equipped to match real database entries. warmup-recovery-plan.md and volume-summary.md resynced. Validator independently recomputed and flagged one pre-existing, non-blocking arithmetic slip in volume-summary.md's Day 2 estimate (~93s discrepancy) that doesn't affect the pass/fail outcome." }
+    ]
+  },
+  "programDraft": { "status": "done", "path": "program-draft.md", "attempts": 2 },
+  "approval": { "status": "approved" },
+  "finalOutput": { "status": "done", "paths": ["fitness-program.html", "fitness-program.md"] }
+}

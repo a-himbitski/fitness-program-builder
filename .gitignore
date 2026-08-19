@@ -1,0 +1,20 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# Dependencies (only relevant if hooks/MCP servers are installed locally instead of via npx)
+node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# Per-developer local overrides (permission allowlists, etc.) — not shared
+.claude/settings.local.json
+
+# Ad-hoc local runs — only the curated sample runs under runs/<NN-scenario>/
+# are meant to be committed (see README.md "Sample runs"). Anything you run
+# yourself while developing lands here instead, so it never gets committed
+# by accident.
+runs/local/
