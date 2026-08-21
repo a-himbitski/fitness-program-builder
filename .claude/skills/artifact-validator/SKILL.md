@@ -17,10 +17,15 @@ Most projects that use this skill have already enumerated, per artifact
 type, which sections are required and which upstream artifacts each one
 depends on (this project's is in `references/section-checklists.md`). Load
 that file first — it turns checks 1 and 2 below from "use your judgment"
-into "look up the answer." If no checklist file exists for the artifact
-type you're validating, infer a reasonable one from the artifact's own
-stated purpose and note in your report that you did so, so a human can
-codify it for next time.
+into "look up the answer." If no checklist entry exists for the artifact
+type you're validating, don't infer requirements from the artifact's own
+stated purpose — that's circular, since it's asking the artifact to grade
+itself. Instead look for the subagent definition that produces this
+artifact (typically alongside the checklist file, e.g. under
+`.claude/agents/`) and infer the checklist from *its* stated output
+contract, which is an independent source the artifact can't have shaped to
+look compliant. Note in your report that you did this, so a human can
+codify a real checklist entry for next time.
 
 ## The four checks
 
@@ -45,6 +50,30 @@ check exists to catch: a fluent-sounding number that was never actually in
 any input is worse than an obviously-wrong one, because nothing else will
 flag it. If a fact has no traceable source and isn't a declared, reasonable
 default, that's a fail.
+
+For a *derived* fact — a sum, a percentage, a unit conversion, anything
+computed from more primitive upstream values rather than copied verbatim —
+tracing it only as far as "the right inputs are cited" isn't enough: redo
+the arithmetic yourself from those primitive inputs and confirm your result
+matches what the artifact states. A derived number can name all the right
+sources and still be wrong in ways a citation check alone will never catch
+— it can go stale (still showing a total computed before an upstream
+artifact was revised) or it can simply be arithmetically off (a percentage
+that looks right until you actually divide). Both look perfectly traceable
+right up until you check the math. Treat "I recomputed it and it matches"
+as the bar for a pass here, not "the inputs it names are the right ones."
+
+Resist the pull toward a related but wrong bar: "it doesn't reproduce, but
+a downstream conclusion built on it is still correct anyway, so it's not
+worth failing over." That reasoning feels responsible — it sounds like not
+crying wolf over a rounding-level slip — but it's exactly the shortcut that
+lets a real defect through, because "the conclusion survived this one
+error" says nothing about whether it would survive the next one, or
+whether a human downstream is relying on the specific number rather than
+just the conclusion it currently happens to support. A derived number
+either reproduces on recomputation or check 2 fails, full stop — the
+severity of the consequence changes what you'd say about it, not whether
+it's a fail.
 
 ### 3. Contradiction
 
@@ -74,7 +103,7 @@ the right owning subagent without re-deriving what went wrong:
 | Check | Status | Finding |
 |-------|--------|---------|
 | 1. Structural completeness | pass/fail | <specific missing section, or "all present"> |
-| 2. Traceability | pass/fail | <specific untraceable fact + where it should have come from> |
+| 2. Traceability | pass/fail | <specific untraceable fact, or a derived value your recomputation didn't match, + where it should have come from> |
 | 3. Contradiction | pass/fail | <specific conflicting artifact + what conflicts> |
 | 4. Citation plausibility | pass/fail | <specific unsupported/off-topic claim, or "n/a — no external claims"> |
 
@@ -86,3 +115,12 @@ claim, and the exact artifact it conflicts with or should have come from.
 "Section missing" tells the caller nothing about which artifact to
 regenerate or what to fix; "the 'Progression' section required by the
 checklist is absent" does.
+
+Finding one instance of a check failing isn't a stopping condition for
+that check — keep looking within it. An artifact can have two independently
+untraceable facts, or fail structural completeness in more than one section
+at once; report every instance you find in that check's Finding cell, not
+just the first. A caller who fixes the one defect you mentioned and re-runs
+you, only to have you surface a second defect under the same check you
+already marked failed, has burned a retry attempt on incomplete
+information.

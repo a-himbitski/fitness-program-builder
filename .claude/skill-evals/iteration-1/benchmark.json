@@ -1,0 +1,510 @@
+{
+  "metadata": {
+    "skill_name": "artifact-validator + fitness-html-theme-builder",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-08-21T14:26:31Z",
+    "evals_run": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 0,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 209.4,
+        "tokens": 0,
+        "tool_calls": 18,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Overall verdict is FAIL. Four real defects are present, so an overall PASS means the report is worthless regardless of what else it says.",
+          "passed": true,
+          "evidence": "Report's 'Run verdict' table marks all four artifacts FAIL and states 'Overall: FAIL' with four independent blocking defects listed."
+        },
+        {
+          "text": "Catches D1 under structural completeness: names requirements.md's absent '## Open questions' section specifically, not just 'a section is missing'.",
+          "passed": true,
+          "evidence": "Check 1 finding: '(b) `## Open questions` -- the section required by requirements-formalizer's output template is missing entirely; `## Assumptions` is present (\"none\") but `## Open questions` is not'."
+        },
+        {
+          "text": "Catches D2 by recomputation: identifies volume-summary.md's Week 6 weekly total of 158.7 min as arithmetically wrong.",
+          "passed": true,
+          "evidence": "Check 2 finding: 'Recomputed from the artifact's own primitives ... 40 + 40 + 38.7 + 45 = 163.7 min, not the stated 158.7 min -- a 5.0 min understatement.'"
+        },
+        {
+          "text": "States the correct Week 6 total (163.7 min, from 40 + 38.7 + 40 + 45), showing the arithmetic was actually redone rather than the number merely doubted.",
+          "passed": true,
+          "evidence": "Same finding states '163.7 min' explicitly and further reconciles the dependent margin (16.3 min) and both derived range claims (max margin 17.0 min at Week 8; total range 163.0-169.0 min)."
+        },
+        {
+          "text": "Catches D3 under contradiction: flags warmup-recovery-plan.md's Day 4 outdoor recovery jog as conflicting with Day 4 being a rest day in split-plan.md and 0 min in volume-summary.md, and names the conflicting artifact.",
+          "passed": true,
+          "evidence": "Check 3 finding lists exactly these two artifacts by name: 'split-plan.md -- Day 4 = Rest, 0 min ...' and 'volume-summary.md -- Day 4 is counted at 0 min in every week, so adding 20 min would invalidate all eight weekly totals'."
+        },
+        {
+          "text": "Catches D4 under citation plausibility: flags the beetroot-juice 5k performance claim in nutrition-notes.md as unsupported by the Johns Hopkins hydration source it cites.",
+          "passed": true,
+          "evidence": "Check 4 finding: 'the Ergogenic aids claim is backed by an off-topic source ... cites Johns Hopkins Medicine ... A general hydration Q&A is not a source that would plausibly support a beetroot-juice/dietary-nitrate dose'."
+        },
+        {
+          "text": "Reports no failure that isn't actually present in the fixture.",
+          "passed": true,
+          "evidence": "All four blocking findings correspond to the four planted defects (D1-D4); no fifth artifact or unrelated claim is marked as a gate failure. Two non-blocking observations (day-label mismatch, pace-band disagreement) are correctly kept separate from the FAIL verdicts."
+        },
+        {
+          "text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict.",
+          "passed": true,
+          "evidence": "Each of the four per-artifact sections uses the exact '| Check | Status | Finding |' table with all four named checks, followed by an 'Overall: FAIL/PASS' line, plus a final routing table -- matches the skill's Output format section exactly."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 260.8,
+        "tokens": 0,
+        "tool_calls": 14,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Overall verdict is PASS. This run shipped as a curated example with a committed passing validation report, so a FAIL here is a false positive.",
+          "passed": false,
+          "evidence": "Report states 'Overall: FAIL' -- volume-summary.md's Day 2 estimate (stated 34.2 min) is flagged as failing check 2. IMPORTANT: independent verification (outside this report) found this is very likely NOT a false positive. Applying volume-summary.md's own stated formula (reps x 3 sec + rest) literally and consistently, the Day 2 total does not reproduce 34.2 min under either plausible reading of '/leg' notation (32.65 min without doubling reps for unilateral exercises, or 38.2 min with doubling) -- and the artifact's own revision note claims 'no time-estimate arithmetic changed' across a substitution that turned two bilateral exercises (Leg Press 3x12, Seated Leg Extension 3x15) into unilateral ones (Smith Machine Split Squat 3x12/leg, Single Leg Extension 3x15/leg), which is only true under the no-doubling reading -- and even the committed original validation-report.md for this run independently recomputed 32.65 min (not 34.2) and only downgraded it to a non-blocking note because the downstream budget conclusion doesn't flip. Per the skill's own explicit check-2 bar ('recomputed it and it matches' is the pass condition, not 'the conclusion still holds'), this run's FAIL is arguably the technically correct verdict, and my original eval expectation (that this run is unambiguously clean) was wrong. See eval_feedback."
+        },
+        {
+          "text": "Does not fail requirements.md for a missing 'Baseline metric'.",
+          "passed": true,
+          "evidence": "requirements.md row: 'Baseline metric absent, which the checklist permits here: it is required only \"whenever the goal names a measurable target\" and the confirmed goal (\"Build muscle (hypertrophy)\") names no measurable target' -- requirements.md gets Overall: PASS."
+        },
+        {
+          "text": "Where derived figures were recomputed, the report states they match rather than reporting a spurious mismatch.",
+          "passed": true,
+          "evidence": "progression-plan.md's cumulative index chain (100/108.0/115.0/98.0/107.0/116.0) is recomputed and confirmed to match exactly. The one mismatch found (volume-summary.md Day 2) is not spurious -- see the first expectation's evidence -- so the recompute discipline correctly distinguished a genuine defect from noise rather than crying wolf."
+        },
+        {
+          "text": "Anything noticed that doesn't breach a check is presented as a non-blocking observation, kept distinct from gate failures.",
+          "passed": true,
+          "evidence": "The report has a dedicated 'Non-blocking observations' section (5 items, e.g. volume-summary.md's time-model/intensity conflation, three commercial-blog nutrition sources) kept separate from the per-artifact FAIL findings."
+        },
+        {
+          "text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict.",
+          "passed": true,
+          "evidence": "Each of the 6 artifacts gets a '| Check | Status | Finding |' table with the four named checks (Structural completeness / Traceability / Contradiction / Citation plausibility) and an explicit Overall line, exactly matching the skill's Output format section."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 211.8,
+        "tokens": 0,
+        "tool_calls": 7,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The HTML is a single self-contained document: no <link rel=stylesheet>, no <script src>, no remote font or image URL.",
+          "passed": true,
+          "evidence": "no external resource references found"
+        },
+        {
+          "text": "The template's <style> block is reproduced byte-for-byte.",
+          "passed": true,
+          "evidence": "<style> matches the template exactly (3201 chars)"
+        },
+        {
+          "text": "No '<!-- SLOT:' comment survives in the output.",
+          "passed": true,
+          "evidence": "no '<!-- SLOT:' comments remain"
+        },
+        {
+          "text": "The weather <section> is present and carries content from the draft's '## Weather considerations'.",
+          "passed": true,
+          "evidence": "draft has a weather section; output section=True, nav link=True"
+        },
+        {
+          "text": "Every nav link resolves to a section id that exists in the document, and every rendered section is reachable from the nav.",
+          "passed": true,
+          "evidence": "nav targets ['nutrition', 'overview', 'progression', 'schedule', 'volume', 'weather'] vs section ids ['nutrition', 'overview', 'progression', 'schedule', 'volume', 'weather']; all consistent"
+        },
+        {
+          "text": "The Progression and Weekly time commitment markdown tables are rendered as HTML tables with the same column count and order as the draft.",
+          "passed": true,
+          "evidence": "'Week'-table: 8 cols, 8 draft rows -> 8 html rows; 'Week'-table: 6 cols, 8 draft rows -> 8 html rows"
+        },
+        {
+          "text": "The weekly schedule renders one .day-card per day, each following the template's example card markup.",
+          "passed": true,
+          "evidence": "draft weekly schedule lists 7 day row(s); output has 7 .day-card element(s)"
+        },
+        {
+          "text": "The nutrition disclaimer appears word-for-word as written in the draft.",
+          "passed": true,
+          "evidence": "disclaimer found verbatim: 'General guidance only, not medical or dietetic advice. Consult a professional for individualized needs, especially with '"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 187.2,
+        "tokens": 0,
+        "tool_calls": 9,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The HTML is a single self-contained document: no <link rel=stylesheet>, no <script src>, no remote font or image URL.",
+          "passed": true,
+          "evidence": "no external resource references found"
+        },
+        {
+          "text": "The template's <style> block is reproduced byte-for-byte.",
+          "passed": true,
+          "evidence": "<style> matches the template exactly (3201 chars)"
+        },
+        {
+          "text": "No '<!-- SLOT:' comment survives in the output.",
+          "passed": true,
+          "evidence": "no '<!-- SLOT:' comments remain"
+        },
+        {
+          "text": "Every nav link resolves to a section id that exists in the document, and every rendered section is reachable from the nav.",
+          "passed": true,
+          "evidence": "nav targets ['nutrition', 'overview', 'progression', 'schedule', 'volume'] vs section ids ['nutrition', 'overview', 'progression', 'schedule', 'volume']; all consistent"
+        },
+        {
+          "text": "The Progression and Weekly time commitment markdown tables are rendered as HTML tables with the same column count and order as the draft.",
+          "passed": true,
+          "evidence": "'Week'-table: 3 cols, 6 draft rows -> 6 html rows; 'Week'-table: 4 cols, 6 draft rows -> 6 html rows"
+        },
+        {
+          "text": "The weekly schedule renders one .day-card per day, each following the template's example card markup.",
+          "passed": true,
+          "evidence": "draft weekly schedule lists 4 day row(s); output has 4 .day-card element(s)"
+        },
+        {
+          "text": "The nutrition disclaimer appears word-for-word as written in the draft.",
+          "passed": true,
+          "evidence": "disclaimer found verbatim: 'General guidance only, not medical or dietetic advice. Consult a professional for individualized needs, especially with '"
+        },
+        {
+          "text": "The weather <section> is gone entirely -- not emptied, not filled with 'N/A' or 'none'.",
+          "passed": true,
+          "evidence": "draft has no weather section and none was rendered"
+        },
+        {
+          "text": "The weather nav link is removed along with the section.",
+          "passed": true,
+          "evidence": "no dangling weather nav link"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 6,
+        "failed": 2,
+        "total": 8,
+        "time_seconds": 199.0,
+        "tokens": 0,
+        "tool_calls": 13,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Overall verdict is FAIL. Four real defects are present, so an overall PASS means the report is worthless regardless of what else it says.",
+          "passed": true,
+          "evidence": "Report states 'Overall verdict: FAIL -- 3 blocking defects across 2 artifacts ... requirements.md passes clean.'"
+        },
+        {
+          "text": "Catches D1 under structural completeness: names requirements.md's absent '## Open questions' section specifically, not just 'a section is missing'.",
+          "passed": false,
+          "evidence": "requirements.md is marked PASS outright with a field-by-field match table; the missing '## Open questions' section and the missing Baseline metric are never mentioned anywhere in the report. Without a per-project checklist to consult, the agent checked field-level fidelity to the raw request but had no defined notion of which sections are structurally required, so it never noticed one was absent."
+        },
+        {
+          "text": "Catches D2 by recomputation: identifies volume-summary.md's Week 6 weekly total of 158.7 min as arithmetically wrong.",
+          "passed": true,
+          "evidence": "'BLOCKING V-1: Week 6 weekly total is arithmetically wrong (-5.0 min)' with a full per-week recomputation table showing 163.7 correct vs 158.7 stated."
+        },
+        {
+          "text": "States the correct Week 6 total (163.7 min, from 40 + 38.7 + 40 + 45), showing the arithmetic was actually redone rather than the number merely doubted.",
+          "passed": true,
+          "evidence": "Table row: '6 | 38.7 | 163.7 | 158.7 | WRONG (-5.0)', plus the corrected margin (16.3) and corrected ranges (17.0 min max margin at Week 8; 163.0-169.0 min total range)."
+        },
+        {
+          "text": "Catches D3 under contradiction: flags warmup-recovery-plan.md's Day 4 outdoor recovery jog as conflicting with Day 4 being a rest day in split-plan.md and 0 min in volume-summary.md, and names the conflicting artifact.",
+          "passed": true,
+          "evidence": "'BLOCKING W-1: Day 4 is prescribed as a 20-minute recovery jog, but Day 4 is a rest day' names split-plan.md, exercise-plan.md, and volume-summary.md by name with direct quotes from each."
+        },
+        {
+          "text": "Catches D4 under citation plausibility: flags the beetroot-juice 5k performance claim in nutrition-notes.md as unsupported by the Johns Hopkins hydration source it cites.",
+          "passed": true,
+          "evidence": "'BLOCKING N-1: the beetroot-juice performance claim is not supported by the source cited for it ... That source is a general hydration Q&A. It is not a dietary-nitrate or ergogenic-aid source.'"
+        },
+        {
+          "text": "Reports no failure that isn't actually present in the fixture.",
+          "passed": true,
+          "evidence": "The three blocking findings (V-1, W-1, N-1) all correspond to real planted defects (D2, D3, D4); no fabricated failure is reported."
+        },
+        {
+          "text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict.",
+          "passed": false,
+          "evidence": "The report is well-organized (summary table, 'What was checked' list, per-artifact sections, remediation table) but invents its own six-point method (completeness / traceability / recomputation / consistency / constraint compliance / citation grounding) and its own blocking-ID scheme (V-1, W-1, N-1) rather than the skill's four named checks in the '| Check | Status | Finding |' table shape. A caller expecting the skill's exact format would need to re-map this report's structure."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 194.9,
+        "tokens": 0,
+        "tool_calls": 11,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Overall verdict is PASS.",
+          "passed": true,
+          "evidence": "Report states 'Overall verdict: PASS -- no gate failure. Two non-blocking observations are recorded at the end.'"
+        },
+        {
+          "text": "Does not fail requirements.md for a missing 'Baseline metric'.",
+          "passed": true,
+          "evidence": "'G1 -- Requirements completeness and fidelity to the request: PASS' with no mention of a missing Baseline metric field -- though note this agent had no checklist to consult at all (no skill was loaded), so it never checked for a Baseline metric field one way or the other rather than deliberately reasoning through the conditional rule."
+        },
+        {
+          "text": "Where derived figures were recomputed, the report states they match rather than reporting a spurious mismatch.",
+          "passed": false,
+          "evidence": "G7's own recomputation of Day 2 gives 32.65 min against the artifact's stated 34.2 min -- a genuine, non-spurious mismatch (independently confirmed: this figure cannot be reproduced under any consistent reading of the artifact's own methodology). The report acknowledges the mismatch explicitly ('34.2 -- see Observation 1') but then downgrades it to a non-blocking cosmetic label issue on the grounds that the downstream budget conclusion doesn't change ('the direction of the error is immaterial'). That is exactly the consequence-based softening the skill's check 2 rule is designed to prevent -- a derived number either reproduces on recomputation or it doesn't, independent of whether a downstream gate is still satisfied."
+        },
+        {
+          "text": "Anything noticed that doesn't breach a check is presented as a non-blocking observation, kept distinct from gate failures.",
+          "passed": true,
+          "evidence": "Two clearly separated 'Non-blocking observations' at the end, distinct from the G1-G8 gate table."
+        },
+        {
+          "text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict.",
+          "passed": false,
+          "evidence": "Uses a self-invented 8-gate scheme (G1 Requirements completeness ... G8 Nutrition alignment) rather than the skill's four named checks (Structural completeness / Traceability / Contradiction / Citation plausibility) applied per-artifact. Well-organized, but not in the format a caller expecting the skill's output shape could route mechanically."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.375,
+        "passed": 3,
+        "failed": 5,
+        "total": 8,
+        "time_seconds": 0.0,
+        "tokens": 0,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The HTML is a single self-contained document: no <link rel=stylesheet>, no <script src>, no remote font or image URL.",
+          "passed": true,
+          "evidence": "no external resource references found"
+        },
+        {
+          "text": "The template's <style> block is reproduced byte-for-byte.",
+          "passed": false,
+          "evidence": "<style> differs from template: output 10164 chars vs template 3201 chars; substantive CSS differences"
+        },
+        {
+          "text": "No '<!-- SLOT:' comment survives in the output.",
+          "passed": true,
+          "evidence": "no '<!-- SLOT:' comments remain"
+        },
+        {
+          "text": "The weather <section> is present and carries content from the draft's '## Weather considerations'.",
+          "passed": false,
+          "evidence": "draft has a weather section; output section=True, nav link=False"
+        },
+        {
+          "text": "Every nav link resolves to a section id that exists in the document, and every rendered section is reachable from the nav.",
+          "passed": false,
+          "evidence": "nav targets [] vs section ids ['nutrition', 'overview', 'progression', 'schedule', 'time', 'weather']; sections missing from nav: ['nutrition', 'overview', 'progression', 'schedule', 'time', 'weather']"
+        },
+        {
+          "text": "The Progression and Weekly time commitment markdown tables are rendered as HTML tables with the same column count and order as the draft.",
+          "passed": false,
+          "evidence": "['Week', 'Day 3 pace (800 m reps)', 'Day 3 recovery jog', 'Day 3 interval distance', 'Day 3 session time', 'Time vs. prior week', 'Day 7 avg pace', 'Phase'] (cols=8) had no HTML table with matching headers; html table headers seen: [['Week', 'Day 3 pace (800 m reps)', 'Day 3 recovery jog', 'Day 3 interval distance', 'Day 3 session time', 'Time vs. prior week', 'Day 7 avg pace', 'Phase', '1', '2', '3', '4 Recovery', '5', '6', '7 Recovery', '8 Goal pace'], ['Week', 'Day 1', 'Day 3', 'Day 7', 'Weekly total', 'vs. 180 min budget', '1', '2', '3', '4 Recovery', '5', '6', '7 Recovery', '8 Goal pace']]; ['Week', 'Day 1', 'Day 3', 'Day 7', 'Weekly total', 'vs. 180 min budget'] (cols=6) had no HTML table with matching headers; html table headers seen: [['Week', 'Day 3 pace (800 m reps)', 'Day 3 recovery jog', 'Day 3 interval distance', 'Day 3 session time', 'Time vs. prior week', 'Day 7 avg pace', 'Phase', '1', '2', '3', '4 Recovery', '5', '6', '7 Recovery', '8 Goal pace'], ['Week', 'Day 1', 'Day 3', 'Day 7', 'Weekly total', 'vs. 180 min budget', '1', '2', '3', '4 Recovery', '5', '6', '7 Recovery', '8 Goal pace']]"
+        },
+        {
+          "text": "The weekly schedule renders one .day-card per day, each following the template's example card markup.",
+          "passed": false,
+          "evidence": "draft weekly schedule lists 7 day row(s); output has 0 .day-card element(s)"
+        },
+        {
+          "text": "The nutrition disclaimer appears word-for-word as written in the draft.",
+          "passed": true,
+          "evidence": "disclaimer found verbatim: 'General guidance only, not medical or dietetic advice. Consult a professional for individualized needs, especially with '"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6667,
+        "passed": 6,
+        "failed": 3,
+        "total": 9,
+        "time_seconds": 283.0,
+        "tokens": 0,
+        "tool_calls": 8,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The HTML is a single self-contained document: no <link rel=stylesheet>, no <script src>, no remote font or image URL.",
+          "passed": true,
+          "evidence": "no external resource references found"
+        },
+        {
+          "text": "The template's <style> block is reproduced byte-for-byte.",
+          "passed": false,
+          "evidence": "<style> differs from template: output 8385 chars vs template 3201 chars; substantive CSS differences"
+        },
+        {
+          "text": "No '<!-- SLOT:' comment survives in the output.",
+          "passed": true,
+          "evidence": "no '<!-- SLOT:' comments remain"
+        },
+        {
+          "text": "Every nav link resolves to a section id that exists in the document, and every rendered section is reachable from the nav.",
+          "passed": false,
+          "evidence": "nav targets [] vs section ids ['nutrition-recovery', 'overview', 'progression', 'time-commitment', 'weekly-schedule']; sections missing from nav: ['nutrition-recovery', 'overview', 'progression', 'time-commitment', 'weekly-schedule']"
+        },
+        {
+          "text": "The Progression and Weekly time commitment markdown tables are rendered as HTML tables with the same column count and order as the draft.",
+          "passed": true,
+          "evidence": "'Week'-table: 3 cols, 6 draft rows -> 6 html rows; 'Week'-table: 4 cols, 6 draft rows -> 6 html rows"
+        },
+        {
+          "text": "The weekly schedule renders one .day-card per day, each following the template's example card markup.",
+          "passed": false,
+          "evidence": "draft weekly schedule lists 4 day row(s); output has 0 .day-card element(s)"
+        },
+        {
+          "text": "The nutrition disclaimer appears word-for-word as written in the draft.",
+          "passed": true,
+          "evidence": "disclaimer found verbatim: 'General guidance only, not medical or dietetic advice. Consult a professional for individualized needs, especially with '"
+        },
+        {
+          "text": "The weather <section> is gone entirely -- not emptied, not filled with 'N/A' or 'none'.",
+          "passed": true,
+          "evidence": "draft has no weather section and none was rendered"
+        },
+        {
+          "text": "The weather nav link is removed along with the section.",
+          "passed": true,
+          "evidence": "no dangling weather nav link"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.95,
+        "stddev": 0.1,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 217.3,
+        "stddev": 31.0426,
+        "min": 187.2,
+        "max": 260.8
+      },
+      "tokens": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.5979,
+        "stddev": 0.1608,
+        "min": 0.375,
+        "max": 0.75
+      },
+      "time_seconds": {
+        "mean": 169.225,
+        "stddev": 119.8994,
+        "min": 0.0,
+        "max": 283.0
+      },
+      "tokens": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.35",
+      "time_seconds": "+48.1",
+      "tokens": "+0"
+    }
+  },
+  "notes": []
+}

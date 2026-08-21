@@ -1,0 +1,3 @@
+{
+  "note": "Agent hit the session's API rate limit after writing fitness-program.html but before returning its final summary, so no usage/timing telemetry was captured for this run. total_duration_seconds and total_tokens keys are intentionally omitted (rather than set to 0) so the aggregator excludes this run from the timing average instead of treating it as a 0-second run. The output file itself is complete and well-formed (verified: single closing </html>, ends with footer) and was graded normally."
+}

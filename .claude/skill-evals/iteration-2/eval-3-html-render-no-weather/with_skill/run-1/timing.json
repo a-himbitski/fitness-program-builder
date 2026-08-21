@@ -1,0 +1,6 @@
+{
+  "total_tokens": 129678,
+  "duration_ms": 956086,
+  "total_duration_seconds": 956.1,
+  "note": "This run hit the same permission lockout as eval 2 and required a resume to relay content via chat instead of a direct write. The harness reported identical tool_use counts (67) across both legs, which is likely a cumulative total rather than per-leg -- treated here as the final total rather than summed, to avoid overstating cost, but the exact figure should be read as approximate given the anomaly. Not representative of this eval's normal cost -- compare cautiously against iteration-1's single-shot 283.0s/60306-token baseline run (there is no iteration-1 with_skill figure for eval 3 alone since it was also affected)."
+}

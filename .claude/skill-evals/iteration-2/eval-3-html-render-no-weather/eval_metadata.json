@@ -1,0 +1,43 @@
+{
+  "eval_id": 3,
+  "eval_name": "html-render-no-weather",
+  "prompt": "This program draft has been approved. Render runs/2026-09-01-hypertrophy-strength/program-draft.md as the final standalone fitness-program.html and save it to the output directory.",
+  "assertions": [
+    {
+      "id": "self-contained-offline",
+      "text": "The HTML is a single self-contained document: no <link rel=stylesheet>, no <script src>, no remote font or image URL."
+    },
+    {
+      "id": "style-block-unchanged",
+      "text": "The template's <style> block is reproduced byte-for-byte, so this render is visually interchangeable with the run that did have a weather section."
+    },
+    {
+      "id": "no-placeholders-left",
+      "text": "No '<!-- SLOT:' comment survives in the output."
+    },
+    {
+      "id": "weather-section-removed",
+      "text": "The weather <section> is gone entirely -- not emptied, not filled with 'N/A' or 'none'. This draft has no '## Weather considerations', and an empty section reads to the user as a broken render rather than as 'nothing to report'."
+    },
+    {
+      "id": "weather-nav-link-removed",
+      "text": "The weather nav link is removed along with the section. This is the half of the deletion that is easiest to forget, and forgetting it leaves a nav entry that scrolls nowhere."
+    },
+    {
+      "id": "nav-matches-sections",
+      "text": "Every remaining nav link resolves to a section id that exists, and every rendered section is reachable from the nav."
+    },
+    {
+      "id": "tables-preserve-columns",
+      "text": "The Progression and Weekly time commitment markdown tables are rendered as HTML tables with the same column count and order as the draft, header cells as <th>."
+    },
+    {
+      "id": "one-day-card-per-day",
+      "text": "One .day-card per day in the draft's weekly schedule, all following the template's example card markup."
+    },
+    {
+      "id": "disclaimer-verbatim",
+      "text": "The nutrition disclaimer appears word-for-word as written in the draft."
+    }
+  ]
+}

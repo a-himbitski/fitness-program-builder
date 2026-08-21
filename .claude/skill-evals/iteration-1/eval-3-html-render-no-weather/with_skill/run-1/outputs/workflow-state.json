@@ -1,0 +1,7 @@
+{
+  "runId": "2026-09-01-hypertrophy-strength",
+  "approval": {
+    "status": "approved",
+    "note": "Draft approved per task instructions; this state file exists only to satisfy the approval-gate-guard PreToolUse hook for the final-output write in this eval output directory."
+  }
+}

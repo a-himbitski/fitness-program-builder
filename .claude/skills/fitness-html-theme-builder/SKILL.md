@@ -48,7 +48,20 @@ Each day becomes one `<div class="day-card">` inside the template's
 exercises/warm-up/recovery notes as a small list. Follow the structure of
 the single example card already present in `assets/template.html` — copy
 its inner markup pattern for every day rather than inventing a new one per
-card, so all cards render consistently.
+card, so all cards render consistently. The example card's own text (its
+duration, its exercise names) is illustrative markup, not a real value —
+derive every value from that specific day's row in the draft, never from
+what the example happens to say.
+
+Two sub-conventions come up on nearly every draft, so make them explicitly
+consistent rather than re-deciding them per run:
+
+- A cell that packs several items together with a `·` separator (e.g. an
+  exercises list) becomes one `<li>` per item, not one `<li>` for the whole
+  cell.
+- A cell that's just a placeholder for "not applicable" (typically `—` on a
+  rest day) is omitted from that card's list entirely — don't render the
+  dash itself or leave an empty `<li>`.
 
 ### Optional sections
 

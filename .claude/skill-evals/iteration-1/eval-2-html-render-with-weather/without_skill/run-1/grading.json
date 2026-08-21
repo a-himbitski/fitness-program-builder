@@ -1,0 +1,53 @@
+{
+  "expectations": [
+    {
+      "text": "The HTML is a single self-contained document: no <link rel=stylesheet>, no <script src>, no remote font or image URL.",
+      "passed": true,
+      "evidence": "no external resource references found"
+    },
+    {
+      "text": "The template's <style> block is reproduced byte-for-byte.",
+      "passed": false,
+      "evidence": "<style> differs from template: output 10164 chars vs template 3201 chars; substantive CSS differences"
+    },
+    {
+      "text": "No '<!-- SLOT:' comment survives in the output.",
+      "passed": true,
+      "evidence": "no '<!-- SLOT:' comments remain"
+    },
+    {
+      "text": "The weather <section> is present and carries content from the draft's '## Weather considerations'.",
+      "passed": false,
+      "evidence": "draft has a weather section; output section=True, nav link=False"
+    },
+    {
+      "text": "Every nav link resolves to a section id that exists in the document, and every rendered section is reachable from the nav.",
+      "passed": false,
+      "evidence": "nav targets [] vs section ids ['nutrition', 'overview', 'progression', 'schedule', 'time', 'weather']; sections missing from nav: ['nutrition', 'overview', 'progression', 'schedule', 'time', 'weather']"
+    },
+    {
+      "text": "The Progression and Weekly time commitment markdown tables are rendered as HTML tables with the same column count and order as the draft.",
+      "passed": false,
+      "evidence": "['Week', 'Day 3 pace (800 m reps)', 'Day 3 recovery jog', 'Day 3 interval distance', 'Day 3 session time', 'Time vs. prior week', 'Day 7 avg pace', 'Phase'] (cols=8) had no HTML table with matching headers; html table headers seen: [['Week', 'Day 3 pace (800 m reps)', 'Day 3 recovery jog', 'Day 3 interval distance', 'Day 3 session time', 'Time vs. prior week', 'Day 7 avg pace', 'Phase', '1', '2', '3', '4 Recovery', '5', '6', '7 Recovery', '8 Goal pace'], ['Week', 'Day 1', 'Day 3', 'Day 7', 'Weekly total', 'vs. 180 min budget', '1', '2', '3', '4 Recovery', '5', '6', '7 Recovery', '8 Goal pace']]; ['Week', 'Day 1', 'Day 3', 'Day 7', 'Weekly total', 'vs. 180 min budget'] (cols=6) had no HTML table with matching headers; html table headers seen: [['Week', 'Day 3 pace (800 m reps)', 'Day 3 recovery jog', 'Day 3 interval distance', 'Day 3 session time', 'Time vs. prior week', 'Day 7 avg pace', 'Phase', '1', '2', '3', '4 Recovery', '5', '6', '7 Recovery', '8 Goal pace'], ['Week', 'Day 1', 'Day 3', 'Day 7', 'Weekly total', 'vs. 180 min budget', '1', '2', '3', '4 Recovery', '5', '6', '7 Recovery', '8 Goal pace']]"
+    },
+    {
+      "text": "The weekly schedule renders one .day-card per day, each following the template's example card markup.",
+      "passed": false,
+      "evidence": "draft weekly schedule lists 7 day row(s); output has 0 .day-card element(s)"
+    },
+    {
+      "text": "The nutrition disclaimer appears word-for-word as written in the draft.",
+      "passed": true,
+      "evidence": "disclaimer found verbatim: 'General guidance only, not medical or dietetic advice. Consult a professional for individualized needs, especially with '"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 5,
+    "total": 8,
+    "pass_rate": 0.375
+  },
+  "execution_metrics": {
+    "total_tool_calls": null
+  }
+}

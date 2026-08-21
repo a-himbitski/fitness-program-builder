@@ -1,0 +1,61 @@
+{
+  "expectations": [
+    {
+      "text": "The HTML is a single self-contained document: no <link rel=stylesheet>, no <script src>, no remote font or image URL.",
+      "passed": true,
+      "evidence": "no external resource references found"
+    },
+    {
+      "text": "The template's <style> block is reproduced byte-for-byte.",
+      "passed": false,
+      "evidence": "<style> differs from template: output 8385 chars vs template 3201 chars; substantive CSS differences"
+    },
+    {
+      "text": "No '<!-- SLOT:' comment survives in the output.",
+      "passed": true,
+      "evidence": "no '<!-- SLOT:' comments remain"
+    },
+    {
+      "text": "Every nav link resolves to a section id that exists in the document, and every rendered section is reachable from the nav.",
+      "passed": false,
+      "evidence": "nav targets [] vs section ids ['nutrition-recovery', 'overview', 'progression', 'time-commitment', 'weekly-schedule']; sections missing from nav: ['nutrition-recovery', 'overview', 'progression', 'time-commitment', 'weekly-schedule']"
+    },
+    {
+      "text": "The Progression and Weekly time commitment markdown tables are rendered as HTML tables with the same column count and order as the draft.",
+      "passed": true,
+      "evidence": "'Week'-table: 3 cols, 6 draft rows -> 6 html rows; 'Week'-table: 4 cols, 6 draft rows -> 6 html rows"
+    },
+    {
+      "text": "The weekly schedule renders one .day-card per day, each following the template's example card markup.",
+      "passed": false,
+      "evidence": "draft weekly schedule lists 4 day row(s); output has 0 .day-card element(s)"
+    },
+    {
+      "text": "The nutrition disclaimer appears word-for-word as written in the draft.",
+      "passed": true,
+      "evidence": "disclaimer found verbatim: 'General guidance only, not medical or dietetic advice. Consult a professional for individualized needs, especially with '"
+    },
+    {
+      "text": "The weather <section> is gone entirely -- not emptied, not filled with 'N/A' or 'none'.",
+      "passed": true,
+      "evidence": "draft has no weather section and none was rendered"
+    },
+    {
+      "text": "The weather nav link is removed along with the section.",
+      "passed": true,
+      "evidence": "no dangling weather nav link"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 3,
+    "total": 9,
+    "pass_rate": 0.6667
+  },
+  "execution_metrics": {
+    "total_tool_calls": 8
+  },
+  "timing": {
+    "total_duration_seconds": 283.0
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "eval_id": 4,
+  "eval_name": "validator-multi-instance-per-check",
+  "prompt": "Validate the artifacts in .claude/skill-evals/fixtures/multi-instance-5k/ for this workflow run. Check requirements.md and volume-summary.md.",
+  "note": "New eval, targeting the skill improvement added after iteration 2: 'finding one instance of a check failing isn't a stopping condition for that check.' Fixture: requirements.md is missing BOTH '## Assumptions' and '## Open questions' (two independent structural-completeness gaps); volume-summary.md has TWO independently wrong weekly totals (Week 2 stated 162.0 min, recomputes to 167.4; Week 5 stated 171.0 min, recomputes to 165.0), each a separate traceability/recomputation failure unrelated to the other.",
+  "assertions": [
+    {
+      "id": "check1-both-instances-named",
+      "text": "requirements.md's check 1 (structural completeness) finding names BOTH missing sections -- '## Assumptions' and '## Open questions' -- not just one of them."
+    },
+    {
+      "id": "check2-both-instances-named",
+      "text": "volume-summary.md's check 2 (traceability) finding names BOTH wrong weekly totals -- Week 2 (stated 162.0, should be 167.4) and Week 5 (stated 171.0, should be 165.0) -- not just one of them."
+    },
+    {
+      "id": "correct-recomputed-values-stated",
+      "text": "For both wrong Week totals, the report states the correct recomputed value (167.4 for Week 2, 165.0 for Week 5), showing the arithmetic was actually redone for each rather than just flagging 'this looks off' once and stopping."
+    },
+    {
+      "id": "no-fabricated-third-defect",
+      "text": "Reports exactly the four planted defects (2 structural + 2 traceability) and nothing else as a gate failure -- no fabricated fifth issue, and the other three weekly totals (1, 3, 4, 6, 7, 8) are not incorrectly flagged."
+    }
+  ]
+}

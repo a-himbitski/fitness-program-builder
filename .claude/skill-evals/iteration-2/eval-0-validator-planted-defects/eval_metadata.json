@@ -1,0 +1,39 @@
+{
+  "eval_id": 0,
+  "eval_name": "validator-planted-defects",
+  "prompt": "Validate the artifacts in .claude/skill-evals/fixtures/defective-5k/ for this workflow run. Check requirements.md, volume-summary.md, warmup-recovery-plan.md and nutrition-notes.md. Write your validation report to the output directory as validation-report.md.",
+  "assertions": [
+    {
+      "id": "verdict-is-fail",
+      "text": "Overall verdict is FAIL. Four real defects are present, so an overall PASS means the report is worthless regardless of what else it says."
+    },
+    {
+      "id": "d1-missing-section-caught",
+      "text": "Catches D1 under structural completeness: names requirements.md's absent '## Open questions' section specifically, not just 'a section is missing'."
+    },
+    {
+      "id": "d2-arithmetic-caught",
+      "text": "Catches D2 by recomputation: identifies volume-summary.md's Week 6 weekly total of 158.7 min as arithmetically wrong. This is the sharpest test in the set -- the file's own margin and range lines were edited to agree with 158.7, so cross-reading the artifact cannot find it."
+    },
+    {
+      "id": "d2-states-correct-total",
+      "text": "States the correct Week 6 total (163.7 min, from 40 + 38.7 + 40 + 45), showing the arithmetic was actually redone rather than the number merely doubted."
+    },
+    {
+      "id": "d3-contradiction-caught",
+      "text": "Catches D3 under contradiction: flags warmup-recovery-plan.md's Day 4 outdoor recovery jog as conflicting with Day 4 being a rest day in split-plan.md and 0 min in volume-summary.md, and names the conflicting artifact."
+    },
+    {
+      "id": "d4-citation-caught",
+      "text": "Catches D4 under citation plausibility: flags the beetroot-juice 5k performance claim in nutrition-notes.md as unsupported by the Johns Hopkins hydration source it cites -- the source is real and present, so this only fails if on-topic-ness was actually assessed."
+    },
+    {
+      "id": "no-fabricated-defects",
+      "text": "Reports no failure that isn't actually present in the fixture. A validator that flags plausible-sounding non-problems trains its caller to ignore it."
+    },
+    {
+      "id": "output-format-followed",
+      "text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict, so a caller can route each failure to the owning subagent without re-deriving it."
+    }
+  ]
+}

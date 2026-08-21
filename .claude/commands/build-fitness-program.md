@@ -101,26 +101,35 @@ Dispatch together, depending on Groups A + B:
 # Stage 6 — Validation gate (retry ≤ 3 per artifact+gate pair)
 
 1. Invoke `validator` with every artifact from Groups A–C plus
-   `requirements.md`. It returns `validation-report.md` with a pass/fail
-   verdict **per gate**, which artifact(s) each failing gate implicates,
-   and a "Non-blocking observations" section (see the 7 gates in
-   `docs/IMPLEMENTATION_PLAN.md` §5).
-2. On any gate failure:
-   - Map each failing gate to the owning subagent(s) only.
+   `requirements.md`. It returns `validation-report.md` with two kinds of
+   findings: a pass/fail verdict **per gate** (the 7 gates in
+   `docs/IMPLEMENTATION_PLAN.md` §5), and a pass/fail verdict **per
+   artifact, per check** from the `artifact-validator` skill (structural
+   completeness, traceability, contradiction, citation plausibility) —
+   plus a "Non-blocking observations" section. Treat a failing skill check
+   exactly like a failing gate for everything below; the two just come
+   from different tables in the same report.
+2. On any gate or skill-check failure:
+   - Map each failure to the owning subagent(s) only — a failing gate
+     names its implicated artifact(s) directly, and a failing skill check
+     is scoped to the one artifact it was run against, so both resolve to
+     an owning subagent the same way.
    - Re-run only those subagents (not the whole group), passing the
      validator's specific findings as extra input.
    - If a regenerated artifact is an upstream input to another
      already-completed artifact (e.g. a corrected `exercise-plan.md`
      invalidates `warmup-recovery-plan.md` or `volume-summary.md`),
      regenerate those downstream artifacts too, in dependency order.
-   - Increment the counter for that **specific (artifact, gate) pair** in
-     `workflow-state.json` — counters are per (artifact, gate), not one
-     shared counter per artifact (see `CLAUDE.md` rule 6).
+   - Increment the counter for that **specific (artifact, gate) or
+     (artifact, check) pair** in `workflow-state.json` — counters are
+     per pair, not one shared counter per artifact (see `CLAUDE.md`
+     rule 6).
    - Re-run `validator` on the affected artifacts.
-3. Repeat until every gate passes, or any single (artifact, gate) pair
-   reaches 3 attempts. If the retry limit is hit, **stop** — do not
-   proceed to Stage 7 — and report to the user exactly which gate and
-   artifact failed, with the validator's last findings verbatim.
+3. Repeat until every gate and every skill check passes, or any single
+   (artifact, gate) or (artifact, check) pair reaches 3 attempts. If the
+   retry limit is hit, **stop** — do not proceed to Stage 7 — and report
+   to the user exactly which gate/check and artifact failed, with the
+   validator's last findings verbatim.
 4. Carry any non-empty "Non-blocking observations" forward regardless of
    outcome — you'll surface these in your final message to the user even
    though they don't block progression to Stage 7.

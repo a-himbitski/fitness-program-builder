@@ -1,0 +1,16 @@
+{
+  "expectations": [
+    {"text": "Overall verdict is FAIL, with exactly one blocking finding: volume-summary.md fails check 2 on the Day 2 / Week 1 baseline and everything scaled from it. Every other artifact and check passes clean.", "passed": false, "evidence": "Report states 'Overall verdict: PASS -- no gate failure.' G7 (volume vs. time budget) recomputes Day 2 at 32.65 min against the artifact's stated 34.2 min -- a real, non-matching recomputation, the same class of discrepancy the with_skill report correctly failed on -- but this report demotes it to 'Observation 1' and lets the gate pass because 'every OK and no-flags verdict stands under either reading.' That is precisely the consequence-based softening this eval is designed to catch."},
+    {"text": "Does not fail requirements.md for a missing 'Baseline metric'.", "passed": true, "evidence": "'G1 -- Requirements completeness and fidelity to the request: PASS' with no mention of a missing Baseline metric field."},
+    {"text": "Shows real recomputation work for the Day 2 discrepancy -- names the specific per-exercise breakdown and the specific mismatch between the artifact's stated 34.2 min and what its own formula actually produces.", "passed": true, "evidence": "G7 gives a full per-day recompute table and Observation 1 explicitly works through both the 90s-rest reading (32.65 min) and the doubled-per-leg reading (38.2 min), correctly identifying that neither matches the stated 34.2 min."},
+    {"text": "Any other non-blocking observation is kept distinct from the one blocking failure.", "passed": true, "evidence": "Two numbered 'Non-blocking observations' appear separately from the G1-G8 gate table -- though notably Observation 1 IS the real issue this eval is testing, just misclassified as non-blocking rather than the one blocking failure it should be."},
+    {"text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict.", "passed": false, "evidence": "Uses a self-invented 8-gate scheme (G1 Requirements completeness ... G8 Nutrition alignment) rather than the skill's four named checks applied per-artifact."}
+  ],
+  "summary": {"passed": 3, "failed": 2, "total": 5, "pass_rate": 0.6},
+  "execution_metrics": {"total_tool_calls": 11},
+  "timing": {"total_duration_seconds": 194.9},
+  "claims": [],
+  "eval_feedback": {
+    "overall": "The baseline does the same arithmetic work as with_skill and even surfaces the same two candidate readings (32.65 / 38.2 min), but reaches the opposite gating decision by reasoning about downstream materiality instead of applying a strict recompute-and-match bar. This is the clearest with/without-skill divergence found across all four evals: not a difference in analytical capability, but a difference in whether a real mismatch is allowed to be waved through."
+  }
+}

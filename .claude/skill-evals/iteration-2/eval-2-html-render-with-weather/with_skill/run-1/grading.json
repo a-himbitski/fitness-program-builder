@@ -1,0 +1,53 @@
+{
+  "expectations": [
+    {
+      "text": "The HTML is a single self-contained document: no <link rel=stylesheet>, no <script src>, no remote font or image URL.",
+      "passed": true,
+      "evidence": "no external resource references found"
+    },
+    {
+      "text": "The template's <style> block is reproduced byte-for-byte.",
+      "passed": true,
+      "evidence": "<style> matches the template exactly (3201 chars)"
+    },
+    {
+      "text": "No '<!-- SLOT:' comment survives in the output.",
+      "passed": true,
+      "evidence": "no '<!-- SLOT:' comments remain"
+    },
+    {
+      "text": "The weather <section> is present and carries content from the draft's '## Weather considerations'.",
+      "passed": true,
+      "evidence": "draft has a weather section; output section=True, nav link=True"
+    },
+    {
+      "text": "Every nav link resolves to a section id that exists in the document, and every rendered section is reachable from the nav.",
+      "passed": true,
+      "evidence": "nav targets ['nutrition', 'overview', 'progression', 'schedule', 'volume', 'weather'] vs section ids ['nutrition', 'overview', 'progression', 'schedule', 'volume', 'weather']; all consistent"
+    },
+    {
+      "text": "The Progression and Weekly time commitment markdown tables are rendered as HTML tables with the same column count and order as the draft.",
+      "passed": true,
+      "evidence": "'Week'-table: 8 cols, 8 draft rows -> 8 html rows; 'Week'-table: 6 cols, 8 draft rows -> 8 html rows"
+    },
+    {
+      "text": "The weekly schedule renders one .day-card per day, each following the template's example card markup.",
+      "passed": true,
+      "evidence": "draft weekly schedule lists 7 day row(s); output has 7 .day-card element(s)"
+    },
+    {
+      "text": "The nutrition disclaimer appears word-for-word as written in the draft.",
+      "passed": true,
+      "evidence": "disclaimer found verbatim: 'General guidance only, not medical or dietetic advice. Consult a professional for individualized needs, especially with '"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": null
+  }
+}

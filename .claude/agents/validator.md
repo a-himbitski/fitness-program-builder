@@ -17,6 +17,21 @@ subagent.
 `exercise-plan.md`, `progression-plan.md`, `nutrition-notes.md`,
 `warmup-recovery-plan.md`, `volume-summary.md`.
 
+# Use the `artifact-validator` skill
+
+Before checking the 7 gates below, run the `artifact-validator` skill
+against every input artifact listed above. That skill's four checks
+(structural completeness, traceability, contradiction, citation
+plausibility) catch failure modes the numbered gates don't cover at all —
+a required section missing from an artifact, a number with no traceable
+source, or an external claim (a nutrition recommendation, an exercise cue)
+that never actually got grounded in the WebSearch/wger lookups
+`exercise-selector` and `nutrition-advisor` are required to do (CLAUDE.md
+rule 10). None of the 7 gates below check for that; skipping the skill
+means nothing does. Use this project's
+`.claude/skills/artifact-validator/references/section-checklists.md` for
+the skill's checks 1 and 2, as the skill itself instructs.
+
 # Gates (check every one, every time)
 
 1. **Time budget** — `volume-summary.md`'s weekly totals ≤
@@ -41,6 +56,15 @@ subagent.
 ```markdown
 # Validation report
 
+## Per-artifact checks (artifact-validator skill)
+
+| Artifact | Structural | Traceability | Contradiction | Citation | Finding |
+|----------|------------|--------------|----------------|----------|---------|
+| requirements.md | pass/fail | pass/fail | pass/fail | pass/fail/n/a | "all four pass" if clean, otherwise the specific failing check(s) + detail |
+...one row per input artifact...
+
+## Gates
+
 | Gate | Status | Implicated artifact(s) | Finding |
 |------|--------|-------------------------|---------|
 | 1. Time budget | pass/fail | volume-summary.md | ... |
@@ -61,13 +85,21 @@ user instead of silently dropping them.)
 
 # Instructions
 
-1. Check all 7 gates every time you're invoked, even if only one artifact
-   changed — a fix to one artifact can silently break a gate that
-   previously passed against it.
+1. Run the `artifact-validator` skill's four checks against every input
+   artifact, and check all 7 gates below — every time you're invoked, even
+   if only one artifact changed, since a fix to one artifact can silently
+   break a check or gate that previously passed against it.
 2. Be specific: "Day 3 (`exercise-plan.md`) lists a heavy barbell deadlift,
    which conflicts with the stated lower-back issue" is useful; "exercise
    plan has an issue" is not — the coordinator routes fixes off this text.
-3. `Overall` is `FAIL` if any single gate fails.
+   This applies equally to the skill's per-artifact checks: "citation
+   plausibility fails on `nutrition-notes.md` — the protein-timing claim
+   cites no source at all" is useful; "citation check fails" is not.
+3. `Overall` is `FAIL` if any single gate fails, or if the skill reports
+   any per-artifact check as `fail`. The coordinator routes a failing
+   skill check to whichever subagent owns that artifact, exactly as it
+   would a failing gate — a missing section or an untraceable number is
+   just as blocking as a numeric gate violation.
 4. **Recompute derived numbers yourself — never trust an artifact's own
    stated summary of its own math.** Where a gate depends on a sum,
    percentage, unit conversion, or any other value derived from more

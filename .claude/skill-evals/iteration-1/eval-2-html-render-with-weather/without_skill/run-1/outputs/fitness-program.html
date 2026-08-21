@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8-Week 5K Endurance Program — 26:00 to Sub-24:00</title>
+<style>
+  :root {
+    --ink:        #1b2027;
+    --ink-soft:   #4a5360;
+    --ink-faint:  #6d7681;
+    --rule:       #dfe3e8;
+    --rule-soft:  #eceff2;
+    --paper:      #ffffff;
+    --tint:       #f5f7f9;
+    --accent:     #17607a;
+    --accent-dk:  #0e4658;
+    --accent-tint:#e8f1f4;
+    --warn:       #9a5b12;
+    --warn-tint:  #fdf3e4;
+    --alert:      #97331f;
+    --alert-tint: #fdeeea;
+    --rest:       #7a8290;
+    --maxw:       960px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    padding: 0 20px 72px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; }
+
+  /* ---------- Masthead ---------- */
+
+  header.masthead {
+    padding: 44px 0 26px;
+    border-bottom: 3px solid var(--accent);
+    margin-bottom: 34px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-size: 34px;
+    line-height: 1.18;
+    margin: 0 0 6px;
+    letter-spacing: -.015em;
+    font-weight: 700;
+  }
+  h1 .goal {
+    display: block;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent-dk);
+    letter-spacing: 0;
+    margin-top: 6px;
+  }
+
+  .facts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin: 20px 0 0;
+    padding: 0;
+  }
+  .facts li {
+    background: var(--tint);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .facts li b { color: var(--ink); font-weight: 650; }
+
+  /* ---------- Sections ---------- */
+
+  section { margin: 0 0 42px; }
+
+  h2 {
+    font-size: 13px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 4px;
+  }
+  h2 + .sub {
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-faint);
+    font-size: 14.5px;
+  }
+  h2.bare { border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-bottom: 18px; }
+
+  h3 {
+    font-size: 16.5px;
+    margin: 26px 0 8px;
+    font-weight: 650;
+  }
+
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  strong { font-weight: 650; color: var(--ink); }
+
+  .lede { font-size: 17px; color: var(--ink-soft); }
+  .lede strong { color: var(--ink); }
+
+  .note {
+    font-size: 14px;
+    color: var(--ink-faint);
+    background: var(--tint);
+    border-left: 3px solid var(--rule);
+    padding: 12px 16px;
+    margin: 16px 0 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ---------- Day cards (weekly schedule) ---------- */
+
+  .days { display: grid; gap: 14px; }
+
+  .day {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .day > .head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 11px 16px;
+    background: var(--accent-tint);
+    border-bottom: 1px solid var(--rule);
+  }
+  .day .num {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent-dk);
+    background: #fff;
+    border: 1px solid #c7dbe2;
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+  .day .focus { font-size: 17px; font-weight: 650; color: var(--accent-dk); }
+  .day .tag {
+    margin-left: auto;
+    font-size: 11.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 3px;
+    padding: 3px 8px;
+  }
+  .day .tag.quality { background: var(--alert); }
+  .day .tag.long    { background: var(--warn); }
+
+  .day.is-rest > .head { background: var(--tint); }
+  .day.is-rest .num  { color: var(--rest); border-color: var(--rule); }
+  .day.is-rest .focus { color: var(--rest); }
+  .day.is-rest .tag { background: var(--rest); }
+
+  .day .body { padding: 4px 16px 16px; }
+
+  .field { padding: 12px 0 0; }
+  .field + .field { border-top: 1px solid var(--rule-soft); margin-top: 12px; }
+  .field .label {
+    font-size: 11px;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink-faint);
+    margin: 0 0 4px;
+  }
+  .field p { margin: 0; font-size: 15px; }
+
+  /* ---------- Tables ---------- */
+
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 640px;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 13.5px;
+    color: var(--ink-faint);
+    padding: 0 0 10px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+  thead th {
+    font-size: 11.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 700;
+    background: var(--tint);
+    border-bottom: 2px solid var(--rule);
+    white-space: nowrap;
+  }
+  tbody th {
+    font-weight: 650;
+    white-space: nowrap;
+    width: 1%;
+  }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 1px solid var(--rule); }
+
+  tr.is-recovery { background: var(--warn-tint); }
+  tr.is-goal     { background: var(--accent-tint); }
+  tr.is-recovery th, tr.is-goal th { color: var(--ink); }
+
+  .qual { color: var(--ink-faint); font-weight: 400; white-space: normal; }
+
+  .flag {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    vertical-align: 1px;
+  }
+  .flag.recovery { background: #f2e0c4; color: var(--warn); }
+  .flag.goal     { background: #cfe4eb; color: var(--accent-dk); }
+
+  .delta-down { color: #1d6b45; }
+  .delta-up   { color: var(--warn); }
+  .delta-flat { color: var(--ink-faint); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+  .legend li { display: flex; align-items: center; gap: 7px; }
+  .swatch {
+    width: 13px; height: 13px;
+    border-radius: 3px;
+    border: 1px solid var(--rule);
+    display: inline-block;
+  }
+  .swatch.recovery { background: var(--warn-tint); }
+  .swatch.goal     { background: var(--accent-tint); }
+
+  /* ---------- Nutrition blocks ---------- */
+
+  .guide { display: grid; gap: 14px; }
+  .guide .item {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 7px 7px 0;
+    padding: 14px 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .guide .item h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    letter-spacing: .02em;
+    color: var(--accent-dk);
+  }
+  .guide .item p { font-size: 15px; }
+
+  .disclaimer {
+    margin-top: 18px;
+    border: 1px dashed #cfd5db;
+    border-radius: 7px;
+    padding: 12px 16px;
+    background: var(--tint);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .disclaimer strong { color: var(--ink); }
+
+  /* ---------- Weather ---------- */
+
+  .risk { display: grid; gap: 14px; }
+  .risk .card {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 14px 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .risk .card.high  { background: var(--alert-tint); border-color: #f0cfc6; }
+  .risk .card.med   { background: var(--warn-tint);  border-color: #f0dfc0; }
+  .risk .card .wk {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 6px;
+  }
+  .risk .card .wk b { font-size: 15.5px; }
+  .dates { font-size: 13px; color: var(--ink-faint); }
+  .risk .card .sev {
+    font-size: 10.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 3px;
+    padding: 2px 7px;
+    color: #fff;
+  }
+  .risk .card.high .sev { background: var(--alert); }
+  .risk .card.med  .sev { background: var(--warn); }
+  .risk .card p { font-size: 15px; }
+
+  .routine {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .routine li {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 14px;
+    padding: 11px 2px;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 15px;
+    break-inside: avoid;
+  }
+  .routine li b { color: var(--accent-dk); }
+
+  footer {
+    margin-top: 46px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Narrow screens ---------- */
+
+  @media (max-width: 620px) {
+    body { padding: 0 14px 48px; font-size: 15.5px; }
+    h1 { font-size: 27px; }
+    h1 .goal { font-size: 19px; }
+    .facts li { white-space: normal; }
+    .routine li { grid-template-columns: 1fr; gap: 2px; }
+  }
+
+  /* ---------- Print ---------- */
+
+  @media print {
+    :root { --maxw: 100%; }
+    @page { margin: 16mm 14mm; }
+    body {
+      padding: 0;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      color: #000;
+      background: #fff;
+    }
+    header.masthead { padding-top: 0; }
+    h1 { font-size: 21pt; }
+    h1 .goal { font-size: 14pt; }
+    section { margin-bottom: 20pt; }
+    h2, h3 { break-after: avoid; page-break-after: avoid; }
+    table { min-width: 0; font-size: 9pt; }
+    th, td { padding: 4pt 6pt; }
+    .table-scroll { overflow: visible; }
+    .day, .guide .item, .risk .card, thead { break-inside: avoid; page-break-inside: avoid; }
+    thead { display: table-header-group; }
+    .facts li, .day > .head, tr.is-recovery, tr.is-goal,
+    .risk .card.high, .risk .card.med, .note, .disclaimer,
+    .flag, .day .tag, .risk .card .sev, .swatch {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    footer { margin-top: 18pt; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">8-Week Endurance Training Guide</p>
+    <h1>
+      5K Endurance Program
+      <span class="goal">26:00 &rarr; Sub-24:00</span>
+    </h1>
+    <ul class="facts">
+      <li>Starts <b>2026-09-07</b></li>
+      <li><b>8</b> weeks</li>
+      <li><b>4</b> days/week</li>
+      <li>Up to <b>45 min</b>/session</li>
+      <li>Current pace <b>5:12/km</b></li>
+      <li>Goal pace <b>4:48/km</b></li>
+      <li>Equipment <b>none (bodyweight)</b></li>
+      <li>Kraków, Poland &mdash; <b>park &amp; road</b></li>
+    </ul>
+  </header>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section id="overview">
+    <h2 class="bare">Overview</h2>
+    <p class="lede">
+      An 8-week endurance program for an intermediate runner whose goal is to
+      improve their 5k time from <strong>26:00 to under 24:00</strong> &mdash; a
+      current pace of <strong>5:12/km</strong> moving to a goal pace of
+      <strong>4:48/km</strong>. Training runs <strong>4 days/week</strong>, up to
+      <strong>45 minutes/session</strong>, for <strong>8 weeks</strong>, entirely
+      bodyweight (no equipment), on local park and road terrain in
+      <strong>Kraków, Poland</strong>.
+    </p>
+    <p>
+      The program starts <strong>2026-09-07</strong>. No race or event date was
+      given, so the sub-24:00 time itself is the target: the plan builds steadily
+      week over week across all 8 weeks rather than tapering toward a race day
+      &mdash; Week 8 reaches goal pace, it is not a reduced/taper week.
+    </p>
+  </section>
+
+  <!-- ===================== WEEKLY SCHEDULE ===================== -->
+  <section id="schedule">
+    <h2>Weekly schedule</h2>
+    <p class="sub">
+      The same 7-day pattern repeats every week; only Day 3's pace/recovery and
+      Day 7's average pace change week to week (see Progression below).
+    </p>
+
+    <div class="days">
+
+      <article class="day">
+        <div class="head">
+          <span class="num">Day 1</span>
+          <span class="focus">Easy run (40 min)</span>
+          <span class="tag">Easy</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <p class="label">Warm-up</p>
+            <p>Brisk walk into a light jog, then dynamic leg-prep &mdash; leg
+            swings (front-to-back and side-to-side, 10/leg), walking lunges
+            (10/leg), high knees and butt kicks (20 m each), ankle circles
+            &mdash; plus 2 short relaxed strides (~15&ndash;20 sec) before
+            settling into pace.</p>
+          </div>
+          <div class="field">
+            <p class="label">Main session</p>
+            <p>Continuous run at conversational effort (able to speak in full
+            sentences). Pace band <strong>5:50&ndash;6:15/km</strong>, roughly
+            60&ndash;90 sec/km slower than current 5k pace. If pace and easy
+            breathing disagree, effort wins &mdash; slow down. Held identical
+            every week of the 8-week block; not a progression lever.</p>
+          </div>
+          <div class="field">
+            <p class="label">Recovery notes</p>
+            <p>No fixed cooldown block needed at this effort &mdash; finish with
+            2&ndash;3 min of walking, then static stretch calves, hamstrings,
+            quads, and hip flexors (20&ndash;30 sec/side each). Rehydrate.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="day is-rest">
+        <div class="head">
+          <span class="num">Day 2</span>
+          <span class="focus">Rest</span>
+          <span class="tag">Rest</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <p class="label">Main session</p>
+            <p>Full rest &mdash; no running. Optional gentle walking or light
+            stretching only; nothing resembling training load. Protects Day 3's
+            quality session.</p>
+          </div>
+          <div class="field">
+            <p class="label">Warm-up / recovery notes</p>
+            <p>None.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="day">
+        <div class="head">
+          <span class="num">Day 3</span>
+          <span class="focus">Interval session (quality)</span>
+          <span class="tag quality">Hard day</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <p class="label">Session length</p>
+            <p>38&ndash;44 min including warm-up/cooldown, never exceeding the
+            45 min/session cap.</p>
+          </div>
+          <div class="field">
+            <p class="label">Warm-up</p>
+            <p>8 min easy jog warm-up, preceded by 5&ndash;6 min of dynamic
+            mobility (leg swings, walking lunges with a twist, high knees, butt
+            kicks, A-skips, straight-leg bounds), finishing with 2&ndash;3 short
+            strides/accelerations (~20 sec, building to near interval pace). Do
+            not go straight from standing into the first interval.</p>
+          </div>
+          <div class="field">
+            <p class="label">Main session</p>
+            <p>Fixed structure every week: 5 &times; 800 m at that week's target
+            pace with an easy jog recovery (&asymp;6:45/km) between reps &rarr;
+            7 min easy jog cool-down. Total interval distance is held
+            <strong>flat at 4,000 m every week</strong>; all progression is
+            carried by pace and recovery-jog length instead (see Progression).
+            This is the week's single hard/quality day and the primary driver of
+            the 26:00 &rarr; sub-24:00 goal.</p>
+          </div>
+          <div class="field">
+            <p class="label">Recovery notes</p>
+            <p>7 min easy jog cool-down (built into the session), then a full
+            static stretch &mdash; calves, hamstrings, quads, hip flexors,
+            glutes (20&ndash;30 sec/side each) &mdash; plus optional
+            foam-rolling/self-massage on quads and calves. Rehydrate and eat a
+            carbohydrate + protein snack within 30&ndash;60 min; this session's
+            recovery matters more than any other day's.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="day is-rest">
+        <div class="head">
+          <span class="num">Day 4</span>
+          <span class="focus">Rest</span>
+          <span class="tag">Rest</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <p class="label">Main session</p>
+            <p>Full rest &mdash; the day most protected from any added load,
+            since it's absorbing yesterday's intensity, not volume. No running,
+            no structured exercise.</p>
+          </div>
+          <div class="field">
+            <p class="label">Warm-up / recovery notes</p>
+            <p>None.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="day">
+        <div class="head">
+          <span class="num">Day 5</span>
+          <span class="focus">Easy run (40 min)</span>
+          <span class="tag">Easy</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <p class="label">Warm-up</p>
+            <p>Same as Day 1: brisk walk into light jog, dynamic leg-prep (leg
+            swings, walking lunges, high knees, butt kicks, ankle circles), 2
+            short relaxed strides.</p>
+          </div>
+          <div class="field">
+            <p class="label">Main session</p>
+            <p>Same prescription as Day 1 &mdash; continuous easy run,
+            conversational effort, pace band <strong>5:50&ndash;6:15/km</strong>,
+            unchanged all 8 weeks. Rebuilds aerobic volume between Day 3 and
+            Day 7 without adding a second hard day.</p>
+          </div>
+          <div class="field">
+            <p class="label">Recovery notes</p>
+            <p>Walk 2&ndash;3 min to cool down, then static stretch calves,
+            hamstrings, quads, and hip flexors. Keep effort and recovery
+            genuinely easy &mdash; don't let it creep toward Day 3 intensity.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="day is-rest">
+        <div class="head">
+          <span class="num">Day 6</span>
+          <span class="focus">Rest</span>
+          <span class="tag">Rest</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <p class="label">Main session</p>
+            <p>Full rest immediately before the long run, mirroring the buffer
+            already placed around Day 3 &mdash; Day 7 should be run on fresh
+            legs.</p>
+          </div>
+          <div class="field">
+            <p class="label">Warm-up / recovery notes</p>
+            <p>None.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="day">
+        <div class="head">
+          <span class="num">Day 7</span>
+          <span class="focus">Long run (45 min continuous)</span>
+          <span class="tag long">Long run</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <p class="label">Warm-up</p>
+            <p>No separate warm-up block &mdash; ease into pace over the first
+            few minutes, preceded by 5 min of light dynamic mobility (leg swings,
+            walking lunges, ankle circles) so the &ldquo;ease in&rdquo; starts
+            from already-loosened legs.</p>
+          </div>
+          <div class="field">
+            <p class="label">Main session</p>
+            <p>Easy-to-moderate, conversational-to-steady effort for the full 45
+            minutes; let the last few minutes settle naturally. The week's
+            aerobic-endurance anchor &mdash; progression comes entirely from
+            tightening average pace week over week (see Progression), never from
+            adding time beyond the 45-min session cap.</p>
+          </div>
+          <div class="field">
+            <p class="label">Recovery notes</p>
+            <p>Walk 3&ndash;5 min, then a full static stretch &mdash; calves,
+            hamstrings, quads, hip flexors, glutes, lower back (20&ndash;30
+            sec/side each). Rehydrate and refuel promptly; treat recovery with
+            slightly more care in the back half of the program as pace firms
+            toward moderate-steady effort.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== PROGRESSION ===================== -->
+  <section id="progression">
+    <h2>Progression</h2>
+    <p class="sub">
+      How the quality day and the long run tighten week over week &mdash; by pace
+      and recovery, never by added distance or duration.
+    </p>
+
+    <p>
+      No taper: the plan builds steadily across all 8 weeks toward the goal 5k
+      pace, with two genuine recovery weeks (4 and 7) where Day 3's pace and
+      recovery ease back to an earlier week's level before the build resumes.
+      Day 3's <strong>interval distance is held exactly flat at 4,000 m
+      (5 &times; 800 m) every single week &mdash; 0% change on every transition,
+      by construction</strong> &mdash; so all progression on the quality day is
+      carried by pace and recovery-jog length instead. Day 7's average pace
+      tightens gradually week over week rather than its duration increasing past
+      the 45-minute cap.
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>Day 3 (intervals) and Day 7 (long run), week by week</caption>
+        <thead>
+          <tr>
+            <th scope="col">Week</th>
+            <th scope="col">Day 3 pace<br>(800 m reps)</th>
+            <th scope="col" class="num">Day 3<br>recovery jog</th>
+            <th scope="col" class="num">Day 3 interval<br>distance</th>
+            <th scope="col" class="num">Day 3<br>session time</th>
+            <th scope="col" class="num">Time vs.<br>prior week</th>
+            <th scope="col" class="num">Day 7<br>avg pace</th>
+            <th scope="col">Phase</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td>5:12/km <span class="qual">(current 5k pace)</span></td>
+            <td class="num">300 m</td>
+            <td class="num">4,000 m</td>
+            <td class="num">43.9 min</td>
+            <td class="num delta-flat">baseline</td>
+            <td class="num">6:25/km</td>
+            <td>Current-pace base</td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>5:06/km</td>
+            <td class="num">260 m</td>
+            <td class="num">4,000 m</td>
+            <td class="num">42.4 min</td>
+            <td class="num delta-down">&minus;3.4%</td>
+            <td class="num">6:15/km</td>
+            <td>Current-pace base</td>
+          </tr>
+          <tr>
+            <th scope="row">3</th>
+            <td>5:00/km</td>
+            <td class="num">220 m</td>
+            <td class="num">4,000 m</td>
+            <td class="num">40.9 min</td>
+            <td class="num delta-down">&minus;3.5%</td>
+            <td class="num">6:08/km</td>
+            <td>Current-pace, tightening</td>
+          </tr>
+          <tr class="is-recovery">
+            <th scope="row">4 <span class="flag recovery">Recovery</span></th>
+            <td>5:06/km <span class="qual">(back to Week 2's pace)</span></td>
+            <td class="num">320 m <span class="qual">(longer than Week 3)</span></td>
+            <td class="num">4,000 m</td>
+            <td class="num">44.0 min</td>
+            <td class="num delta-up">+7.6%</td>
+            <td class="num">6:00/km</td>
+            <td>Back to Week 2's demand</td>
+          </tr>
+          <tr>
+            <th scope="row">5</th>
+            <td>4:54/km</td>
+            <td class="num">200 m</td>
+            <td class="num">4,000 m</td>
+            <td class="num">40.0 min</td>
+            <td class="num delta-down">&minus;9.1%</td>
+            <td class="num">5:55/km</td>
+            <td>Approaching goal pace</td>
+          </tr>
+          <tr>
+            <th scope="row">6</th>
+            <td>4:50/km</td>
+            <td class="num">160 m</td>
+            <td class="num">4,000 m</td>
+            <td class="num">38.7 min</td>
+            <td class="num delta-down">&minus;3.4%</td>
+            <td class="num">5:50/km</td>
+            <td>Near goal pace</td>
+          </tr>
+          <tr class="is-recovery">
+            <th scope="row">7 <span class="flag recovery">Recovery</span></th>
+            <td>5:00/km <span class="qual">(back to Week 3's pace)</span></td>
+            <td class="num">260 m <span class="qual">(longer than Week 6)</span></td>
+            <td class="num">4,000 m</td>
+            <td class="num">42.0 min</td>
+            <td class="num delta-up">+8.6%</td>
+            <td class="num">5:45/km</td>
+            <td>Back to Week 3's demand</td>
+          </tr>
+          <tr class="is-goal">
+            <th scope="row">8 <span class="flag goal">Goal pace</span></th>
+            <td>4:48/km <span class="qual">(goal 5k pace)</span></td>
+            <td class="num">140 m</td>
+            <td class="num">4,000 m</td>
+            <td class="num">38.0 min</td>
+            <td class="num delta-down">&minus;9.5%</td>
+            <td class="num">5:40/km</td>
+            <td>Goal 5k pace reached</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="legend">
+      <li><span class="swatch recovery"></span> Recovery week (Weeks 4 and 7)</li>
+      <li><span class="swatch goal"></span> Goal-pace week (Week 8)</li>
+    </ul>
+
+    <h3>Reading the numbers</h3>
+    <p>
+      Every distance change is exactly 0% and every session-time change stays
+      comfortably within the 10% week-over-week cap (largest is Week 6&rarr;7's
+      +8.6%, the second recovery week easing back off, not a build step). Both
+      recovery weeks show session time <em>increasing</em>, not decreasing &mdash;
+      because reps/distance never drop, a &ldquo;lighter&rdquo; week here means
+      more recovery jogging and easier pace, not less running. All eight Day 7
+      targets stay meaningfully slower than the 4:48/km goal race pace &mdash;
+      the long run should never feel like a race simulation, only a steadily
+      firming aerobic effort. Easy days (1 and 5) stay conversational at
+      5:50&ndash;6:15/km, 40 min, unchanged throughout all 8 weeks &mdash; they
+      are recovery/aerobic-base days, not a progression lever, so they are not
+      itemized week-by-week above.
+    </p>
+    <p class="note">
+      Week 8 is this program's natural finish (no taper, since no event date was
+      given): it reaches goal pace rather than backing off toward a race day.
+    </p>
+  </section>
+
+  <!-- ===================== TIME COMMITMENT ===================== -->
+  <section id="time">
+    <h2>Weekly time commitment</h2>
+    <p class="sub">
+      Weekly budget: 4 days/week &times; 45 min/session = <strong>180
+      min/week</strong>.
+    </p>
+
+    <p>
+      Days 1, 2, 4, 5, 6 are constant every week (40 / 0 / 0 / 40 / 0 min);
+      Day 7 is a constant 45 min; only Day 3 varies week to week with the
+      pace/recovery progression above.
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>Minutes per training day, and weekly total against the 180-minute budget</caption>
+        <thead>
+          <tr>
+            <th scope="col">Week</th>
+            <th scope="col" class="num">Day 1</th>
+            <th scope="col" class="num">Day 3</th>
+            <th scope="col" class="num">Day 7</th>
+            <th scope="col" class="num">Weekly total</th>
+            <th scope="col" class="num">vs. 180 min budget</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td class="num">40</td><td class="num">43.9</td><td class="num">45</td>
+            <td class="num">168.9 min</td><td class="num">11.1 min under</td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td class="num">40</td><td class="num">42.4</td><td class="num">45</td>
+            <td class="num">167.4 min</td><td class="num">12.6 min under</td>
+          </tr>
+          <tr>
+            <th scope="row">3</th>
+            <td class="num">40</td><td class="num">40.9</td><td class="num">45</td>
+            <td class="num">165.9 min</td><td class="num">14.1 min under</td>
+          </tr>
+          <tr class="is-recovery">
+            <th scope="row">4 <span class="flag recovery">Recovery</span></th>
+            <td class="num">40</td><td class="num">44.0</td><td class="num">45</td>
+            <td class="num">169.0 min</td><td class="num">11.0 min under</td>
+          </tr>
+          <tr>
+            <th scope="row">5</th>
+            <td class="num">40</td><td class="num">40.0</td><td class="num">45</td>
+            <td class="num">165.0 min</td><td class="num">15.0 min under</td>
+          </tr>
+          <tr>
+            <th scope="row">6</th>
+            <td class="num">40</td><td class="num">38.7</td><td class="num">45</td>
+            <td class="num">163.7 min</td><td class="num">16.3 min under</td>
+          </tr>
+          <tr class="is-recovery">
+            <th scope="row">7 <span class="flag recovery">Recovery</span></th>
+            <td class="num">40</td><td class="num">42.0</td><td class="num">45</td>
+            <td class="num">167.0 min</td><td class="num">13.0 min under</td>
+          </tr>
+          <tr class="is-goal">
+            <th scope="row">8 <span class="flag goal">Goal pace</span></th>
+            <td class="num">40</td><td class="num">38.0</td><td class="num">45</td>
+            <td class="num">163.0 min</td><td class="num">17.0 min under</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      Day 5 mirrors Day 1 at 40 min and is folded into the &ldquo;Day 1&rdquo;
+      column above for brevity &mdash; both are the identical easy-run
+      prescription. Days 2, 4, and 6 are rest at 0 min each and are omitted from
+      the table.
+    </p>
+    <p style="margin-top:14px">
+      No week exceeds the 180 min/week budget &mdash; margin ranges from 11.0 min
+      (Week 4) to 17.0 min (Week 8). No single day exceeds the 45 min/session cap
+      in any week; Day 7 sits exactly at the cap by design, since its progression
+      is pace-only, never duration.
+    </p>
+  </section>
+
+  <!-- ===================== NUTRITION & RECOVERY ===================== -->
+  <section id="nutrition">
+    <h2>Nutrition &amp; recovery</h2>
+    <p class="sub">
+      Fueling, protein, hydration, and general recovery across the 8-week block.
+    </p>
+
+    <div class="guide">
+
+      <div class="item">
+        <h3>Carbohydrates &mdash; daily fueling</h3>
+        <p>
+          On easy/moderate training days (most of this plan's sessions, since each
+          is &le;45 minutes), aim for roughly 5&ndash;7 g of carbohydrate per kg
+          of body weight per day to keep glycogen stores topped up for
+          back-to-back training days. On any day with the harder interval session,
+          shift toward the higher end of that range (or briefly into the
+          7&ndash;8 g/kg band the day before/day of) to support session quality
+          without needing to &ldquo;carb-load&rdquo; for a 45-minute run. Favor
+          whole-food carbohydrate sources (oats, rice, potatoes, fruit,
+          whole-grain bread) for daily fueling, saving quicker-digesting options
+          (sports drink, gel, banana) for immediately before or during
+          longer/harder efforts.
+        </p>
+      </div>
+
+      <div class="item">
+        <h3>Carbohydrates &mdash; around sessions</h3>
+        <p>
+          Since sessions are 45 minutes, in-session carbohydrate (gels/drinks) is
+          generally unnecessary &mdash; a light carbohydrate-containing snack
+          1&ndash;3 hours pre-session is usually enough. Post-session, especially
+          after the interval session, consuming carbohydrate at roughly
+          1.0&ndash;1.2 g/kg in the first hour (paired with protein) supports
+          glycogen replenishment before the next training day.
+        </p>
+      </div>
+
+      <div class="item">
+        <h3>Protein &mdash; daily recovery</h3>
+        <p>
+          Target roughly 1.6&ndash;1.8 g of protein per kg of body weight per day,
+          spread across meals (roughly 0.25&ndash;0.4 g/kg every 3&ndash;4 hours)
+          rather than concentrated in one meal, to support recovery between the
+          plan's four weekly sessions. A protein-containing meal or snack
+          (~0.4&ndash;0.5 g/kg) within a couple of hours after each session aids
+          muscle recovery and adaptation. A slow-digesting protein source before
+          bed on training days can support overnight recovery, particularly after
+          the week's harder session.
+        </p>
+      </div>
+
+      <div class="item">
+        <h3>Hydration</h3>
+        <p>
+          Kraków is a temperate/continental climate, so hydration needs vary with
+          weather &mdash; pair this guidance with the Weather considerations below
+          rather than a fixed volume. General pattern: roughly
+          400&ndash;600 ml of water in the 2&ndash;4 hours before a session, a
+          small amount (~150&ndash;250 ml) 10&ndash;15 minutes before starting,
+          and small sips through the run if conditions are warm or the session
+          runs long for this plan (interval days). After running, rehydrate with
+          roughly 1.5x the fluid lost as sweat &mdash; checking body weight
+          before/after a run on a hot day is the simplest way to estimate this
+          personally. On cooler, shorter easy runs, thirst-driven drinking is
+          usually sufficient; deliberate hydration protocols matter most on
+          warmer days or the week's harder efforts.
+        </p>
+      </div>
+
+      <div class="item">
+        <h3>General recovery</h3>
+        <p>
+          Prioritize consistent sleep across the 8 weeks &mdash; recovery from
+          repeated training weeks depends on it at least as much as nutrition
+          does. Keep meals reasonably consistent day to day so energy
+          availability doesn't swing widely between the plan's training and rest
+          days.
+        </p>
+      </div>
+
+    </div>
+
+    <p class="disclaimer">
+      <strong>Disclaimer:</strong> General guidance only, not medical or dietetic
+      advice. Consult a professional for individualized needs, especially with
+      any medical condition.
+    </p>
+  </section>
+
+  <!-- ===================== WEATHER ===================== -->
+  <section id="weather">
+    <h2>Weather considerations</h2>
+    <p class="sub">
+      100% outdoor running in Kraków &mdash; seasonal-normal outlook, not a
+      forecast.
+    </p>
+
+    <p>
+      This program is 100% outdoor running in Kraków. Because the program window
+      (2026-09-07 to 2026-11-01) falls outside the live forecast horizon, the
+      outlook uses prior-year (2025) same-week actuals as a seasonal-normal
+      estimate &mdash; climatological guidance, not a forecast; actual 2026
+      conditions may differ. It flags real risk in three weeks especially:
+    </p>
+
+    <div class="risk">
+
+      <div class="card med">
+        <p class="wk">
+          <b>Week 1</b>
+          <span class="dates">2026-09-07 to 2026-09-13</span>
+          <span class="sev">Flagged</span>
+        </p>
+        <p>
+          One day of heavy rain (~16 mm) is plausible somewhere in the week. Build
+          in a flexible/movable session or an indoor bodyweight substitute for
+          that slot if it lands on a training day.
+        </p>
+      </div>
+
+      <div class="card med">
+        <p class="wk">
+          <b>Week 5</b>
+          <span class="dates">2026-10-05 to 2026-10-11</span>
+          <span class="sev">Wettest week</span>
+        </p>
+        <p>
+          The wettest week of the program in the seasonal sample &mdash; rain on
+          6 of 7 days, including two moderately heavy days. Have a standing
+          indoor-fallback plan ready for this week specifically (e.g., treadmill
+          or indoor cardio substitute), since multiple sessions may land on wet
+          days.
+        </p>
+      </div>
+
+      <div class="card high">
+        <p class="wk">
+          <b>Week 7</b>
+          <span class="dates">2026-10-19 to 2026-10-25</span>
+          <span class="sev">Highest risk</span>
+        </p>
+        <p>
+          The program's highest-risk week &mdash; sub-zero morning lows early in
+          the week (frost/ice underfoot risk on days 1&ndash;3) plus a very heavy
+          rain day (~19 mm) later on. Prefer later start times on the coldest
+          mornings, and use an indoor-fallback session for whichever day lands on
+          the heavy-rain slot.
+        </p>
+      </div>
+
+    </div>
+
+    <h3>Routine seasonal variation</h3>
+    <p>
+      Other weeks carry more routine seasonal variation that a standard outdoor
+      adjustment should cover without a full indoor substitute:
+    </p>
+    <ul class="routine">
+      <li>
+        <b>Week 2</b>
+        <span>Rain early in the week may leave wet footing; a warm 28.0&deg;C day
+        at week's end warrants earlier start times and extra hydration.</span>
+      </li>
+      <li>
+        <b>Week 3</b>
+        <span>A sharp swing &mdash; near-30&deg;C heat early in the week dropping
+        to lows near 5&ndash;6&deg;C by the weekend. Check morning vs. afternoon
+        conditions separately; hydrate/pace conservatively on the hot start, add a
+        layer on the cold end.</span>
+      </li>
+      <li>
+        <b>Week 4</b>
+        <span>First near-freezing morning of the program (0.2&deg;C low); rain on
+        3 of 7 days. Recommend later start times or extra
+        warm-up/layering.</span>
+      </li>
+      <li>
+        <b>Week 6</b>
+        <span>Light rain most days, cool and damp rather than severe &mdash;
+        caution on wet/damp footing.</span>
+      </li>
+      <li>
+        <b>Week 8</b>
+        <span>Generally mild, but the final day's low drops to 1.1&deg;C &mdash;
+        worth a frost check if a session falls there.</span>
+      </li>
+    </ul>
+
+    <p class="note">
+      Because Day 3 (the interval session) depends on pace precision and Day 7
+      (the long run) is the week's longest continuous outdoor exposure, weather
+      matters most for those two sessions &mdash; apply the indoor-fallback and
+      later-start adjustments above first to whichever of those two lands on a
+      flagged day.
+    </p>
+  </section>
+
+  <footer>
+    8-Week 5K Endurance Program &mdash; 26:00 to sub-24:00 &middot; Kraków, Poland
+    &middot; starts 2026-09-07. General training guidance only; not medical
+    advice.
+  </footer>
+
+</div>
+</body>
+</html>

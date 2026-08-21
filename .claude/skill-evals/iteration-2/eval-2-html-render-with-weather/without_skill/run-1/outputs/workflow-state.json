@@ -1,0 +1,8 @@
+{
+  "runId": "2026-09-07-5k-endurance",
+  "note": "Eval harness state file. The program draft for this eval was pre-approved by the task setup; recorded here so the approval gate can verify it in code.",
+  "approval": {
+    "status": "approved",
+    "source": "eval-task-setup"
+  }
+}

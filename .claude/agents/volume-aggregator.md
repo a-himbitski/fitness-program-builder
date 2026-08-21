@@ -42,3 +42,16 @@ Per-day breakdown: ...
    exceeds it.
 3. Flag any single day whose estimated time exceeds
    `session_duration_minutes` on its own, even if the week total is fine.
+4. State your time-estimate methodology explicitly and unambiguously,
+   including how a *unilateral* (per-leg / per-arm) exercise's reps count
+   toward execution time — e.g. "3x12/leg" takes roughly twice as long
+   under load as a bilateral "3x12," since the working limb still performs
+   12 reps and then repeats on the other side. Pick one convention and
+   apply it consistently to every exercise in every day, so that if
+   `exercise-plan.md` is later revised to swap a bilateral exercise for a
+   unilateral one (or vice versa), re-running this arithmetic actually
+   changes the time estimate rather than silently carrying over a stale
+   number under a claim that "sets/reps are unchanged." A revision note
+   that says the arithmetic didn't change is itself a claim `validator`
+   will recompute — it must be true under whatever convention you stated,
+   not just true of the bilateral/unilateral label.

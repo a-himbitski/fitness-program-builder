@@ -131,6 +131,13 @@ That's 11 subagents + 1 coordinator (minimum required: 5 + 1).
 
 ## 5. Quality gates (checked by `validator`)
 
+These 7 numbered gates are business-logic constraints specific to this
+project. `validator` also runs the generic `artifact-validator` skill
+(§6) against every input artifact for structural/traceability/
+contradiction/citation problems the numbered gates don't cover — both
+sets of findings land in the same `validation-report.md` and are treated
+identically by the retry mechanics below.
+
 1. Weekly total training time ≤ user's stated time budget (days/week × session duration).
 2. No exercise appears twice as a primary lift within the same session.
 3. Every training day has ≥1 exercise matching that day's stated focus.
@@ -139,21 +146,24 @@ That's 11 subagents + 1 coordinator (minimum required: 5 + 1).
 6. Week-over-week progression never exceeds the safe load/volume increase cap (≤10%), and includes at least one deload week for programs ≥6 weeks.
 7. The program addresses every stated goal (e.g., includes structured running volume if a 5k-time goal was confirmed).
 
-On failure: coordinator identifies the owning subagent(s) for the failing
-artifact(s), re-runs only those (and any downstream dependents whose input
-changed — e.g. a fixed `exercise-plan.md` forces `warmup-recovery-planner`
-and `volume-aggregator` to re-run), up to 3 retries per artifact. Unresolved
-failures after the retry limit stop dependent execution and are reported to
-the user with the specific gate and artifact that failed.
+On failure (of a numbered gate or a skill check): coordinator identifies
+the owning subagent(s) for the failing artifact(s), re-runs only those
+(and any downstream dependents whose input changed — e.g. a fixed
+`exercise-plan.md` forces `warmup-recovery-planner` and
+`volume-aggregator` to re-run), up to 3 retries per (artifact, gate-or-
+check) pair. Unresolved failures after the retry limit stop dependent
+execution and are reported to the user with the specific gate/check and
+artifact that failed.
 
 ---
 
 ## 6. Skills (reusable)
 
-- **`artifact-validator`** — reusable structural + cross-reference check
-  applied to every new artifact before the next group runs: required
-  sections present, values traceable back to `requirements.md`, no
-  contradictions with already-validated artifacts.
+- **`artifact-validator`** — reusable structural + cross-reference check,
+  run by `validator` at the Stage 6 validation gate against every artifact
+  produced by Groups A–C plus `requirements.md`: required sections
+  present, values traceable back to their declared upstream artifact(s),
+  no contradictions with another artifact in the same batch.
 - **`fitness-html-theme-builder`** — reusable HTML rendering rules and a
   predefined template in a program-guide visual style, used only by
   `html-builder`.

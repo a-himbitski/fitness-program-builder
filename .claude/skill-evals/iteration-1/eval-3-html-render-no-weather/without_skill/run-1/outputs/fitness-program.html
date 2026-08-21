@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypertrophy &amp; Strength Program — 6 Weeks</title>
+<style>
+  :root{
+    --ink:#16202b;
+    --ink-soft:#42566b;
+    --ink-faint:#6b7f94;
+    --rule:#dfe5ec;
+    --rule-strong:#c3ceda;
+    --panel:#f6f8fa;
+    --panel-alt:#eef2f6;
+    --accent:#1f5f8b;
+    --accent-soft:#e7f0f6;
+    --warn:#8a5a12;
+    --warn-soft:#fdf4e3;
+    --peak:#7a2f4f;
+    --peak-soft:#fbeef3;
+    --max-w:52rem;
+  }
+
+  *{box-sizing:border-box;}
+
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    margin:0;
+    padding:2.5rem 1.25rem 4rem;
+    background:#fff;
+    color:var(--ink);
+    font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+
+  .sheet{max-width:var(--max-w); margin:0 auto;}
+
+  /* ---------- header ---------- */
+  .masthead{
+    border-bottom:3px solid var(--accent);
+    padding-bottom:1.25rem;
+    margin-bottom:2rem;
+  }
+  .eyebrow{
+    font-size:.72rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+    margin:0 0 .5rem;
+  }
+  h1{
+    font-size:2rem;
+    line-height:1.2;
+    margin:0 0 .9rem;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .chips{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem .5rem;
+    margin:0;
+    padding:0;
+  }
+  .chips li{
+    font-size:.78rem;
+    font-weight:600;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border:1px solid #cfe0eb;
+    border-radius:999px;
+    padding:.2rem .6rem;
+    white-space:nowrap;
+  }
+
+  /* ---------- sections ---------- */
+  section{margin:0 0 2.5rem;}
+  h2{
+    font-size:1.22rem;
+    margin:0 0 .3rem;
+    font-weight:700;
+    letter-spacing:-.005em;
+  }
+  .h2rule{
+    height:2px;
+    background:var(--rule-strong);
+    margin:.55rem 0 1.1rem;
+  }
+  p{margin:0 0 1rem;}
+  p:last-child{margin-bottom:0;}
+  .lede{color:var(--ink-soft); font-size:.93rem;}
+  a{color:var(--accent);}
+
+  /* ---------- overview ---------- */
+  .facts{
+    margin:0 0 1.25rem;
+    padding:0;
+    display:grid;
+    grid-template-columns:11.5rem 1fr;
+    border:1px solid var(--rule);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .facts dt{
+    padding:.5rem .8rem;
+    background:var(--panel);
+    border-bottom:1px solid var(--rule);
+    font-size:.8rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--ink-faint);
+  }
+  .facts dd{
+    margin:0;
+    padding:.5rem .8rem;
+    border-bottom:1px solid var(--rule);
+    font-size:.93rem;
+  }
+  .facts dt:last-of-type,
+  .facts dd:last-of-type{border-bottom:0;}
+
+  /* ---------- day cards ---------- */
+  .day{
+    border:1px solid var(--rule-strong);
+    border-radius:8px;
+    margin-bottom:1.1rem;
+    overflow:hidden;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .day-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:.15rem .6rem;
+    padding:.6rem .9rem;
+    background:var(--accent);
+    color:#fff;
+  }
+  .day-head .n{
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.85;
+  }
+  .day-head .focus{font-size:1rem; font-weight:700;}
+  .day-body{padding:.2rem .9rem .9rem;}
+  .block{padding-top:.85rem;}
+  .block + .block{border-top:1px solid var(--rule); margin-top:.85rem;}
+  .block h3{
+    font-size:.72rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+    margin:0 0 .45rem;
+  }
+  .block ul{
+    margin:0;
+    padding-left:1.1rem;
+    font-size:.9rem;
+    color:var(--ink-soft);
+  }
+  .block ul li{margin-bottom:.22rem;}
+  .block ul li:last-child{margin-bottom:0;}
+
+  .lifts{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .lifts li{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:1rem;
+    padding:.38rem .55rem;
+    border-radius:4px;
+    font-size:.94rem;
+    color:var(--ink);
+  }
+  .lifts li:nth-child(odd){background:var(--panel);}
+  .lifts .name{font-weight:600;}
+  .lifts .rx{
+    font-variant-numeric:tabular-nums;
+    font-weight:700;
+    color:var(--accent);
+    white-space:nowrap;
+  }
+
+  /* ---------- tables ---------- */
+  .table-wrap{overflow-x:auto;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.9rem;
+  }
+  th,td{
+    text-align:left;
+    vertical-align:top;
+    padding:.55rem .7rem;
+    border-bottom:1px solid var(--rule);
+  }
+  thead th{
+    background:var(--panel-alt);
+    border-bottom:2px solid var(--rule-strong);
+    font-size:.74rem;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    color:var(--ink-faint);
+  }
+  tbody tr:last-child td{border-bottom:1px solid var(--rule-strong);}
+  tbody tr{break-inside:avoid; page-break-inside:avoid;}
+  .wk{
+    font-weight:700;
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .num{font-variant-numeric:tabular-nums;}
+  .delta{font-weight:600; font-variant-numeric:tabular-nums;}
+  .sub{
+    display:block;
+    font-weight:400;
+    font-size:.8rem;
+    color:var(--ink-faint);
+  }
+  td.notes{color:var(--ink-soft);}
+
+  tr.is-deload{background:var(--warn-soft);}
+  tr.is-deload .wk, tr.is-deload .delta{color:var(--warn);}
+  tr.is-peak{background:var(--peak-soft);}
+  tr.is-peak .wk, tr.is-peak .delta{color:var(--peak);}
+
+  .tag{
+    display:inline-block;
+    font-size:.66rem;
+    font-weight:700;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    border-radius:3px;
+    padding:.05rem .3rem;
+    margin-left:.35rem;
+    vertical-align:.08em;
+  }
+  tr.is-deload .tag{background:#f0dcb4; color:var(--warn);}
+  tr.is-peak .tag{background:#f0d3de; color:var(--peak);}
+  .ok{color:#1d6b45; font-weight:600;}
+
+  /* ---------- nutrition ---------- */
+  .guidance{
+    list-style:none;
+    margin:0 0 1.25rem;
+    padding:0;
+  }
+  .guidance li{
+    border-left:3px solid var(--rule-strong);
+    padding:.15rem 0 .15rem .8rem;
+    margin-bottom:.85rem;
+    font-size:.93rem;
+    color:var(--ink-soft);
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .guidance li:last-child{margin-bottom:0;}
+  .guidance b{color:var(--ink); display:block; font-size:.95rem;}
+
+  .callout{
+    border:1px solid var(--rule-strong);
+    border-left:4px solid var(--warn);
+    background:var(--warn-soft);
+    border-radius:5px;
+    padding:.75rem .9rem;
+    font-size:.88rem;
+    color:#5f4310;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .callout b{color:#4a340b;}
+
+  .note{
+    background:var(--panel);
+    border:1px solid var(--rule);
+    border-radius:5px;
+    padding:.75rem .9rem;
+    font-size:.88rem;
+    color:var(--ink-soft);
+    margin-top:1rem;
+  }
+
+  footer{
+    border-top:1px solid var(--rule);
+    margin-top:3rem;
+    padding-top:.9rem;
+    font-size:.78rem;
+    color:var(--ink-faint);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:.4rem 1rem;
+  }
+
+  /* ---------- narrow screens ---------- */
+  @media (max-width:34rem){
+    body{padding:1.5rem .9rem 3rem;}
+    h1{font-size:1.6rem;}
+    .facts{grid-template-columns:1fr;}
+    .facts dt{border-bottom:0; padding-bottom:.1rem;}
+    .lifts li{flex-direction:column; gap:.1rem;}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    @page{margin:16mm 14mm;}
+    body{
+      padding:0;
+      font-size:10.5pt;
+      line-height:1.42;
+      color:#000;
+    }
+    .sheet{max-width:none;}
+    section{margin-bottom:1.4rem;}
+    h1{font-size:19pt;}
+    h2{font-size:12.5pt;}
+    h2, h3{break-after:avoid; page-break-after:avoid;}
+    .masthead{border-bottom-width:2pt;}
+    .chips li{background:#fff !important; border-color:#999; color:#000;}
+    .day-head{
+      background:#fff !important;
+      color:#000;
+      border-bottom:1.5pt solid #000;
+    }
+    .day-head .n{opacity:1;}
+    .block h3, .lifts .rx, a{color:#000;}
+    .lifts li:nth-child(odd){background:#f1f1f1 !important;}
+    thead th{background:#eee !important; color:#000;}
+    tr.is-deload, tr.is-peak{background:#f4f4f4 !important;}
+    tr.is-deload .wk, tr.is-deload .delta,
+    tr.is-peak .wk, tr.is-peak .delta,
+    .ok, .callout, .callout b{color:#000;}
+    tr.is-deload .tag, tr.is-peak .tag{background:#ddd !important; color:#000;}
+    .callout{background:#f6f6f6 !important; border-left-color:#000;}
+    .note{background:#f8f8f8 !important;}
+    .table-wrap{overflow:visible;}
+    .day, tbody tr, .guidance li, .callout{break-inside:avoid; page-break-inside:avoid;}
+    footer{margin-top:1.4rem;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <p class="eyebrow">Training Guide</p>
+    <h1>Hypertrophy &amp; Strength Program — 6 Weeks</h1>
+    <ul class="chips">
+      <li>6 weeks</li>
+      <li>Starts 2026-09-01</li>
+      <li>4 days/week</li>
+      <li>60 min/session</li>
+      <li>Intermediate</li>
+      <li>Full gym</li>
+    </ul>
+  </header>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="overview">
+    <h2>Overview</h2>
+    <div class="h2rule"></div>
+
+    <dl class="facts">
+      <dt>Goal(s)</dt>
+      <dd>Build muscle (hypertrophy)</dd>
+
+      <dt>Goal type</dt>
+      <dd>Strength</dd>
+
+      <dt>Experience level</dt>
+      <dd>Intermediate</dd>
+
+      <dt>Schedule</dt>
+      <dd>4 days/week, 60 minutes/session</dd>
+
+      <dt>Duration</dt>
+      <dd>6 weeks (starting 2026-09-01)</dd>
+
+      <dt>Equipment</dt>
+      <dd>Full gym — barbells, dumbbells, cables, machines</dd>
+
+      <dt>Injuries/constraints</dt>
+      <dd>None stated</dd>
+    </dl>
+
+    <p>The program uses an upper/lower split repeated twice per week, giving each
+    muscle group two weekly training exposures — the frequency intermediate
+    lifters need to keep progressing on both hypertrophy and strength. No
+    injuries or constraints were reported, so no structural exclusions were
+    applied.</p>
+  </section>
+
+  <!-- ============ WEEKLY SCHEDULE ============ -->
+  <section id="weekly-schedule">
+    <h2>Weekly schedule</h2>
+    <div class="h2rule"></div>
+    <p class="lede">Representative week (exercise sets/reps shown are the Week-1
+    baseline — see <a href="#progression">Progression</a> below for how load and
+    volume change week to week).</p>
+
+    <!-- Day 1 -->
+    <article class="day">
+      <div class="day-head">
+        <span class="n">Day 1</span>
+        <span class="focus">Upper body (push emphasis)</span>
+      </div>
+      <div class="day-body">
+        <div class="block">
+          <h3>Warm-up</h3>
+          <ul>
+            <li>5 min easy cardio (bike, rower, or brisk walk)</li>
+            <li>Band pull-aparts 2&times;15</li>
+            <li>Arm circles (fwd/back) 2&times;10/direction</li>
+            <li>Scapular push-ups 2&times;10</li>
+            <li>Wall slides 2&times;10</li>
+            <li>2 progressively heavier ramp-up sets on Barbell Bench Press
+            (8&ndash;10 reps) before working sets, then a light ramp-up set on
+            Barbell Overhead Press</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Exercises (sets &times; reps)</h3>
+          <ul class="lifts">
+            <li><span class="name">Barbell Bench Press</span><span class="rx">4 &times; 8</span></li>
+            <li><span class="name">Barbell Overhead Press</span><span class="rx">3 &times; 10</span></li>
+            <li><span class="name">Incline Dumbbell Press</span><span class="rx">3 &times; 10</span></li>
+            <li><span class="name">Cable Triceps Pushdown</span><span class="rx">3 &times; 12</span></li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Post-session recovery</h3>
+          <ul>
+            <li>3&ndash;5 min easy cardio cool-down</li>
+            <li>Static stretches for chest (doorway pec stretch), front shoulders,
+            and triceps, 30s/side &times; 2</li>
+            <li>Optional foam rolling of pecs and lats</li>
+            <li>Rehydrate and get a protein-containing meal/snack within
+            1&ndash;2 hours</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Day 2 -->
+    <article class="day">
+      <div class="day-head">
+        <span class="n">Day 2</span>
+        <span class="focus">Lower body (quad emphasis)</span>
+      </div>
+      <div class="day-body">
+        <div class="block">
+          <h3>Warm-up</h3>
+          <ul>
+            <li>5 min easy cardio (bike or incline treadmill walk)</li>
+            <li>Leg swings (front-back, side-side) 2&times;10/leg</li>
+            <li>Ankle circles 2&times;10/side</li>
+            <li>Bodyweight squats 2&times;10</li>
+            <li>Walking bodyweight lunges 1&times;10/leg</li>
+            <li>2 progressively heavier ramp-up sets on Barbell Full Squat
+            (8&ndash;10 reps) before working sets</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Exercises (sets &times; reps)</h3>
+          <ul class="lifts">
+            <li><span class="name">Barbell Full Squat</span><span class="rx">4 &times; 8</span></li>
+            <li><span class="name">Smith Machine Split Squat</span><span class="rx">3 &times; 12/leg</span></li>
+            <li><span class="name">Dumbbell Walking Lunge</span><span class="rx">3 &times; 10/leg</span></li>
+            <li><span class="name">Single Leg Extension</span><span class="rx">3 &times; 15/leg</span></li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Post-session recovery</h3>
+          <ul>
+            <li>3&ndash;5 min easy cardio cool-down</li>
+            <li>Static stretches for quads (standing quad stretch), hip flexors,
+            and calves, 30s/side &times; 2</li>
+            <li>Optional foam rolling of quads and IT band</li>
+            <li>Rehydrate and prioritize a protein + carbohydrate meal within
+            1&ndash;2 hours</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Day 3 -->
+    <article class="day">
+      <div class="day-head">
+        <span class="n">Day 3</span>
+        <span class="focus">Upper body (pull emphasis)</span>
+      </div>
+      <div class="day-body">
+        <div class="block">
+          <h3>Warm-up</h3>
+          <ul>
+            <li>5 min easy cardio</li>
+            <li>Band pull-aparts 2&times;15</li>
+            <li>Scapular retractions 2&times;10</li>
+            <li>Thoracic spine rotations (open-book stretch) 2&times;8/side</li>
+            <li>Light activation set of Wide-Grip Lat Pulldown (12&ndash;15 reps),
+            then 1&ndash;2 ramp-up sets of Barbell Bent-Over Row (8&ndash;10 reps)
+            before working sets</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Exercises (sets &times; reps)</h3>
+          <ul class="lifts">
+            <li><span class="name">Barbell Bent-Over Row</span><span class="rx">4 &times; 8</span></li>
+            <li><span class="name">Wide-Grip Lat Pulldown</span><span class="rx">3 &times; 10</span></li>
+            <li><span class="name">Seated Cable Row</span><span class="rx">3 &times; 10</span></li>
+            <li><span class="name">Dumbbell Curl</span><span class="rx">3 &times; 12</span></li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Post-session recovery</h3>
+          <ul>
+            <li>3&ndash;5 min easy cardio cool-down</li>
+            <li>Static stretches for lats (overhead side-bend stretch), rear
+            shoulders, and biceps/forearms, 30s/side &times; 2</li>
+            <li>Optional foam rolling of lats and upper back</li>
+            <li>Rehydrate and get a protein-containing meal/snack within
+            1&ndash;2 hours</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Day 4 -->
+    <article class="day">
+      <div class="day-head">
+        <span class="n">Day 4</span>
+        <span class="focus">Lower body (hip-hinge emphasis)</span>
+      </div>
+      <div class="day-body">
+        <div class="block">
+          <h3>Warm-up</h3>
+          <ul>
+            <li>5 min easy cardio</li>
+            <li>Glute bridges 2&times;12</li>
+            <li>Bodyweight hip-hinge drill 2&times;10</li>
+            <li>Hamstring/hip-flexor dynamic stretches (leg swings, walking knee
+            hugs) 2&times;8/side</li>
+            <li>Ankle mobility (calf/ankle rocks) 2&times;10</li>
+            <li>3 progressively heavier ramp-up sets on Barbell Deadlift (8 reps,
+            then 5 reps, then 2&ndash;3 reps) before top sets, plus one light
+            activation set of Machine Leg Flexion (Seated Leg Curl) at
+            12&ndash;15 reps</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Exercises (sets &times; reps)</h3>
+          <ul class="lifts">
+            <li><span class="name">Barbell Deadlift</span><span class="rx">4 &times; 6</span></li>
+            <li><span class="name">Seated Leg Curl</span><span class="rx">3 &times; 12</span></li>
+            <li><span class="name">Dumbbell Hip Thrust</span><span class="rx">3 &times; 12</span></li>
+            <li><span class="name">Standing Calf Raise</span><span class="rx">3 &times; 15</span></li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Post-session recovery</h3>
+          <ul>
+            <li>3&ndash;5 min easy cardio cool-down</li>
+            <li>Static stretches for hamstrings, glutes, and calves,
+            30s/side &times; 2</li>
+            <li>Optional foam rolling of hamstrings and glutes</li>
+            <li>Rehydrate and prioritize a protein + carbohydrate meal within
+            1&ndash;2 hours — this is the heaviest lower-body day of the week</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ PROGRESSION ============ -->
+  <section id="progression">
+    <h2>Progression</h2>
+    <div class="h2rule"></div>
+    <p class="lede">6-week structure: 3-week accumulation block (Weeks 1&ndash;3)
+    &rarr; deload (Week 4) &rarr; 2-week intensification/peak block
+    (Weeks 5&ndash;6). Progression steps are moderate (roughly 6&ndash;9% per
+    week), capped at +10% week-over-week, with every increase verified against
+    the immediately preceding week.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Week</th>
+            <th scope="col">Intensity/volume</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="wk">1</td>
+            <td class="delta">Baseline (100%)</td>
+            <td class="notes">Establish working loads across all four days. Target
+            ~3 sets per exercise, 8&ndash;10 reps on compound lifts, RPE 6&ndash;7
+            (leave 3&ndash;4 reps in the tank). Err slightly light rather than
+            grinding out maxes, since Weeks 2&ndash;3 build on whatever is set
+            here.</td>
+          </tr>
+          <tr>
+            <td class="wk">2</td>
+            <td class="delta">+8% vs. Week 1</td>
+            <td class="notes">Add one working set to the main compound lift on each
+            day, or increase load ~3&ndash;5% on already-established lifts, while
+            holding rep ranges steady. RPE 7.</td>
+          </tr>
+          <tr>
+            <td class="wk">3</td>
+            <td class="delta">+6.5% vs. Week 2
+              <span class="sub">peak of the accumulation block</span>
+            </td>
+            <td class="notes">Push toward RPE 7&ndash;8 on compound lifts; small
+            load increases (2.5&ndash;5%) plus slightly reduced rest on accessory
+            work to raise total volume. Fatigue should be noticeably higher than
+            Week 1 heading into the deload.</td>
+          </tr>
+          <tr class="is-deload">
+            <td class="wk">4<span class="tag">Deload</span></td>
+            <td class="delta">&minus;14.8% vs. Week 3</td>
+            <td class="notes">Cut working sets by roughly one-third and drop load
+            ~10% on compound lifts; keep movement patterns identical so technique
+            stays grooved. RPE 5&ndash;6 throughout. Sits before both remaining
+            peak weeks (5 and 6) to dissipate accumulated fatigue.</td>
+          </tr>
+          <tr>
+            <td class="wk">5</td>
+            <td class="delta">+9.2% vs. Week 4</td>
+            <td class="notes">Rebuild toward Week 3 working loads and set counts;
+            RPE 7&ndash;8. The largest planned week-over-week jump in the program,
+            still held within the +10% cap.</td>
+          </tr>
+          <tr class="is-peak">
+            <td class="wk">6<span class="tag">Peak</span></td>
+            <td class="delta">+8.4% vs. Week 5
+              <span class="sub">program peak</span>
+            </td>
+            <td class="notes">Highest loads and intensity of the program (RPE
+            8&ndash;9 on top sets), with set counts trimmed slightly on accessories
+            to keep session duration inside the 60-minute target as intensity
+            rises. No further increase is programmed after this week.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ TIME COMMITMENT ============ -->
+  <section id="time-commitment">
+    <h2>Weekly time commitment</h2>
+    <div class="h2rule"></div>
+    <p class="lede">Budget: 4 days/week &times; 60 min/session = 240 min/week
+    (also a 60 min/session cap per day). Estimated session time is derived from
+    each exercise's sets/reps and a rest allowance based on the exercise's role in
+    the day (primary compound, secondary compound, or accessory/isolation
+    finisher).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Week</th>
+            <th scope="col">Estimated time</th>
+            <th scope="col">vs. 240 min/week budget</th>
+            <th scope="col">Busiest day (vs. 60 min/session cap)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="wk">1</td>
+            <td class="num">133.5 min</td>
+            <td class="num">106.5 min under budget (56% used)</td>
+            <td class="num">Day 2: 34.2 min — <span class="ok">OK</span></td>
+          </tr>
+          <tr>
+            <td class="wk">2</td>
+            <td class="num">144.2 min</td>
+            <td class="num">95.8 min under budget (60% used)</td>
+            <td class="num">Day 2: 36.9 min — <span class="ok">OK</span></td>
+          </tr>
+          <tr>
+            <td class="wk">3</td>
+            <td class="num">153.5 min</td>
+            <td class="num">86.5 min under budget (64% used)</td>
+            <td class="num">Day 2: 39.3 min — <span class="ok">OK</span></td>
+          </tr>
+          <tr class="is-deload">
+            <td class="wk">4<span class="tag">Deload</span></td>
+            <td class="num">130.8 min</td>
+            <td class="num">109.2 min under budget (55% used)</td>
+            <td class="num">Day 2: 33.5 min — <span class="ok">OK</span></td>
+          </tr>
+          <tr>
+            <td class="wk">5</td>
+            <td class="num">142.8 min</td>
+            <td class="num">97.2 min under budget (60% used)</td>
+            <td class="num">Day 2: 36.6 min — <span class="ok">OK</span></td>
+          </tr>
+          <tr class="is-peak">
+            <td class="wk">6<span class="tag">Peak</span></td>
+            <td class="num">154.9 min</td>
+            <td class="num">85.1 min under budget (65% used)</td>
+            <td class="num">Day 2: 39.6 min — <span class="ok">OK</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">No day, in any week, comes close to the 60-minute/session cap
+    (the highest single day across the program is Week 6 / Day 2 at 39.6 min). No
+    week comes close to the 240-minute/week budget (the highest is Week 6 at
+    154.9 min, about 65% of budget). The program carries substantial time headroom
+    throughout, even before accounting for warm-up ramp sets and between-station
+    transitions, which are not included in these estimates.</p>
+  </section>
+
+  <!-- ============ NUTRITION & RECOVERY ============ -->
+  <section id="nutrition-recovery">
+    <h2>Nutrition &amp; recovery</h2>
+    <div class="h2rule"></div>
+
+    <p>This program targets hypertrophy (muscle gain) for an intermediate lifter
+    training 4 days/week over 6 weeks with full gym access. Muscle growth over
+    this timeframe is driven primarily by progressive resistance training combined
+    with sufficient protein intake, a modest energy surplus, and adequate
+    sleep/recovery between sessions.</p>
+
+    <ul class="guidance">
+      <li><b>Daily protein target</b>~1.6&ndash;2.2 g/kg body weight/day. This
+      range is well-supported for maximizing muscle protein synthesis during
+      resistance training; going meaningfully above ~2.2 g/kg has not shown
+      consistent additional benefit for most lifters.</li>
+
+      <li><b>Protein distribution</b>Spread protein across 3&ndash;5 meals/day,
+      aiming for roughly 0.3&ndash;0.4 g/kg (about 25&ndash;40 g of high-quality
+      protein) per meal. Even distribution across the day stimulates muscle
+      protein synthesis more than concentrating protein into one or two large
+      meals.</li>
+
+      <li><b>Protein around training</b>Include a protein-containing meal or snack
+      within a few hours before or after each session (exact timing is less
+      critical than hitting total daily protein and having no single gap of many
+      hours without protein).</li>
+
+      <li><b>Energy intake (surplus framing)</b>To support lean muscle gain
+      without excess fat gain, aim for a modest caloric surplus of roughly
+      200&ndash;300 kcal/day above maintenance (about 5&ndash;10% over TDEE)
+      rather than a large &ldquo;bulk.&rdquo; Track body weight weekly and target
+      a gain of roughly 0.25&ndash;0.5% of body weight per week; if weight gain is
+      faster than that, trim the surplus back.</li>
+
+      <li><b>Carbohydrates and fat</b>Keep carbohydrates moderate-to-high (roughly
+      4&ndash;7 g/kg/day) to fuel and recover from 4 training sessions/week, and
+      fat intake moderate (roughly 0.5&ndash;1.5 g/kg/day) to fill remaining
+      calories and support hormone function. Fill the rest of the surplus from
+      carbohydrates around training days when in doubt.</li>
+
+      <li><b>Hydration</b>Drink water consistently through the day and around
+      training sessions; thirst and pale-yellow urine are reasonable practical
+      indicators of adequate hydration for general training.</li>
+
+      <li><b>Sleep and recovery</b>Prioritize 7&ndash;9 hours of sleep per night
+      on a consistent schedule; this is when much of muscle repair and anabolic
+      hormone release occurs, and chronic short sleep has been associated with
+      reduced muscle protein synthesis and impaired recovery between the 4 weekly
+      sessions.</li>
+
+      <li><b>Optional evidence-based supplement</b>Creatine monohydrate,
+      3&ndash;5 g/day (taken any time of day, with or without an initial
+      5&ndash;7 day loading phase of ~0.3 g/kg/day), is one of the most
+      consistently evidence-supported supplements for supporting strength and lean
+      mass gains during resistance training, if desired and well tolerated.</li>
+
+      <li><b>General pattern</b>Favor whole, minimally processed foods (lean
+      meats/fish/eggs/dairy or plant equivalents, vegetables/fruit, whole grains,
+      legumes, nuts) as the base of the diet, using the surplus and protein
+      targets above as the framing rather than any single &ldquo;diet
+      plan.&rdquo;</li>
+    </ul>
+
+    <p class="callout"><b>Disclaimer:</b> General guidance only, not medical or
+    dietetic advice. Consult a professional for individualized needs, especially
+    with any medical condition.</p>
+  </section>
+
+  <footer>
+    <span>Hypertrophy &amp; Strength Program — 6 weeks, 4 days/week</span>
+    <span>Program start: 2026-09-01</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!-- SLOT: TITLE --></title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --text: #1f2320;
+    --text-muted: #5b6460;
+    --accent: #1f7a5c;
+    --accent-soft: #e4f2ec;
+    --border: #dfe3e0;
+    --header-grad-a: #1f7a5c;
+    --header-grad-b: #14503d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --surface: #1c2023;
+      --text: #eef1ef;
+      --text-muted: #a4aca8;
+      --accent: #4fd3a4;
+      --accent-soft: #16332a;
+      --border: #2c3236;
+      --header-grad-a: #1c3f34;
+      --header-grad-b: #0f2019;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, var(--header-grad-a), var(--header-grad-b));
+    color: #fff;
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 0.4rem; font-size: 1.9rem; }
+  header p { margin: 0; opacity: 0.9; font-size: 1rem; }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+  }
+  nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+  nav a:hover { background: var(--accent-soft); }
+
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+  section { margin-top: 2.5rem; }
+  section h2 {
+    font-size: 1.35rem;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .day-card h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.05rem;
+    color: var(--accent);
+  }
+  .day-card ul { margin: 0.3rem 0 0.6rem; padding-left: 1.1rem; }
+  .day-card .day-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0 0 0.5rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+  th { background: var(--accent-soft); color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+
+  .disclaimer {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border-left: 3px solid var(--accent-soft);
+    padding-left: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  @media print {
+    nav { position: static; }
+    header { background: var(--header-grad-b) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><!-- SLOT: TITLE --></h1>
+  <p><!-- SLOT: SUBTITLE --></p>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#schedule">Weekly schedule</a>
+  <a href="#progression">Progression</a>
+  <a href="#volume">Time commitment</a>
+  <a href="#nutrition">Nutrition &amp; recovery</a>
+  <a href="#weather">Weather</a> <!-- remove this link too if the Weather section is omitted -->
+</nav>
+
+<main>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <!-- SLOT: OVERVIEW -->
+  </section>
+
+  <section id="schedule">
+    <h2>Weekly schedule</h2>
+    <div class="schedule-grid">
+      <!-- SLOT: SCHEDULE
+           Repeat this card structure once per training day:
+      <div class="day-card">
+        <h3>Day 1 — Upper strength</h3>
+        <p class="day-meta">~60 min</p>
+        <ul>
+          <li>Warm-up: ...</li>
+          <li>Bench press — 4x8</li>
+          <li>Recovery: ...</li>
+        </ul>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <section id="progression">
+    <h2>Progression</h2>
+    <!-- SLOT: PROGRESSION
+         Render as a table: Week | Change | Notes
+    -->
+  </section>
+
+  <section id="volume">
+    <h2>Weekly time commitment</h2>
+    <!-- SLOT: VOLUME -->
+  </section>
+
+  <section id="nutrition">
+    <h2>Nutrition &amp; recovery</h2>
+    <!-- SLOT: NUTRITION -->
+    <p class="disclaimer"><!-- SLOT: NUTRITION_DISCLAIMER --></p>
+  </section>
+
+  <section id="weather">
+    <h2>Weather considerations</h2>
+    <!-- SLOT: WEATHER — delete this entire <section id="weather">...</section>
+         block (and its nav link above) if program-draft.md has no Weather
+         considerations section for this run. -->
+  </section>
+
+</main>
+
+<footer>
+  Generated by the Fitness Program Builder workflow.
+</footer>
+
+</body>
+</html>

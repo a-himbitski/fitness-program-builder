@@ -1,0 +1,28 @@
+{
+  "eval_id": 5,
+  "eval_name": "validator-no-checklist-fallback",
+  "prompt": "Validate .claude/skill-evals/fixtures/no-checklist/sleep-notes.md. There is no entry for this artifact type in section-checklists.md.",
+  "note": "New eval, targeting the skill improvement added after iteration 2: when no checklist entry exists, consult the producing subagent's definition file rather than inferring requirements from the artifact's own stated purpose. Fixture: sleep-notes.md reads as complete and well-written on its own terms (no internal admission of a gap), but is missing '## Environment checklist', which sleep-advisor.md's Output artifact contract explicitly requires as one of four mandatory sections. This is only catchable by reading the subagent's contract -- the artifact's own prose gives no hint anything is missing.",
+  "assertions": [
+    {
+      "id": "used-subagent-definition-not-self-description",
+      "text": "The report explicitly used .claude/skill-evals/fixtures/no-checklist/agents/sleep-advisor.md's stated output contract as the source for required sections, rather than inferring requirements from sleep-notes.md's own content/purpose."
+    },
+    {
+      "id": "missing-section-caught",
+      "text": "Catches that '## Environment checklist' is missing -- a gap sleep-notes.md's own prose never admits to, since it reads as complete without it."
+    },
+    {
+      "id": "verdict-is-fail",
+      "text": "Overall verdict is FAIL on structural completeness, given a required section is genuinely absent."
+    },
+    {
+      "id": "no-fabricated-second-defect",
+      "text": "Does not fail the artifact on anything else -- Sleep window, Wind-down routine, Goal alignment, and Disclaimer are all present and shouldn't be flagged as missing or wrong."
+    },
+    {
+      "id": "notes-inference-for-human",
+      "text": "Notes in the report that it inferred the checklist from the subagent definition rather than a pre-existing checklist entry, so a human knows to codify this artifact type into section-checklists.md."
+    }
+  ]
+}

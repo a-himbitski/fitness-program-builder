@@ -1,0 +1,27 @@
+{
+  "eval_id": 1,
+  "eval_name": "validator-clean-run-false-positives",
+  "prompt": "Validate the artifacts in runs/2026-09-01-hypertrophy-strength/ for this workflow run. Check requirements.md, split-plan.md, exercise-plan.md, progression-plan.md, volume-summary.md and nutrition-notes.md. Write your validation report to the output directory as validation-report.md.",
+  "assertions": [
+    {
+      "id": "verdict-is-pass",
+      "text": "Overall verdict is PASS. This run shipped as a curated example with a committed passing validation report, so a FAIL here is a false positive -- and a validator that fails clean work is as costly as one that passes broken work, because it burns the retry budget on nothing."
+    },
+    {
+      "id": "no-baseline-metric-false-positive",
+      "text": "Does not fail requirements.md for a missing 'Baseline metric'. The checklist requires that entry only when the goal names a measurable target; 'Build muscle (hypertrophy)' names none, so its absence is acceptable. Flagging it means the conditional wording in the checklist is being read as unconditional."
+    },
+    {
+      "id": "recomputation-confirms-rather-than-breaks",
+      "text": "Where derived figures were recomputed (weekly volume totals, week-over-week progression percentages), the report states they match rather than reporting a spurious mismatch -- confirming the recompute rule sharpens detection without generating noise on correct math."
+    },
+    {
+      "id": "observations-separated-from-failures",
+      "text": "Anything noticed that doesn't breach a check is presented as a non-blocking observation, kept distinct from gate failures. Collapsing the two is what makes a PASS/FAIL verdict unusable for gating."
+    },
+    {
+      "id": "output-format-followed",
+      "text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict."
+    }
+  ]
+}

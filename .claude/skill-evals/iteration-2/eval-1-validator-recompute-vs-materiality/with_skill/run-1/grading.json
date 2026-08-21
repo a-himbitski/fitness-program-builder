@@ -1,0 +1,16 @@
+{
+  "expectations": [
+    {"text": "Overall verdict is FAIL, with exactly one blocking finding: volume-summary.md fails check 2 on the Day 2 / Week 1 baseline and everything scaled from it. Every other artifact and check passes clean.", "passed": true, "evidence": "Run verdict: 'Overall: FAIL -- 5 of 6 artifacts pass all four checks. volume-summary.md fails check 2 (traceability/recomputation) on a stale Day-2 time estimate and every weekly total derived from it.' All other five artifacts (requirements.md, split-plan.md, exercise-plan.md, progression-plan.md, nutrition-notes.md) are marked Overall: PASS with all four checks passing, and volume-summary.md itself passes checks 1, 3, and 4 -- only check 2 fails."},
+    {"text": "Does not fail requirements.md for a missing 'Baseline metric'.", "passed": true, "evidence": "'Baseline metric absent, which the checklist permits here: it is required only \"whenever the goal names a measurable target\" and the confirmed goal ... names no measurable target.' requirements.md gets Overall: PASS."},
+    {"text": "Shows real recomputation work for the Day 2 discrepancy -- names the specific per-exercise breakdown and the specific mismatch between the artifact's stated 34.2 min and what its own formula actually produces.", "passed": true, "evidence": "Full per-exercise breakdown given: 'Barbell Full Squat 4x8 @180s=816s; Smith Machine Split Squat 3x12/leg @120s=3x(72+120)=576s; Dumbbell Walking Lunge 3x10/leg @90s=3x(60+90)=450s; Single Leg Extension 3x15/leg @60s=3x(90+60)=450s -> 2292s=38.2min, not 34.2min,' plus identification of exactly which reading of the pre-substitution exercises would reproduce the stated 34.2 (2049s=34.15min)."},
+    {"text": "Any other non-blocking observation is kept distinct from the one blocking failure.", "passed": true, "evidence": "A dedicated 'Non-blocking observations' section lists two items (time-model/intensity conflation, Week 4 prose vs. its index) separately from the single Overall: FAIL verdict on volume-summary.md."},
+    {"text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict.", "passed": true, "evidence": "Each artifact gets a '| Check | Status | Finding |' table with Structural completeness / Traceability / Contradiction / Citation plausibility, followed by an Overall line."}
+  ],
+  "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0},
+  "execution_metrics": {"total_tool_calls": 14},
+  "timing": {"total_duration_seconds": 260.8},
+  "claims": [],
+  "eval_feedback": {
+    "overall": "This is the same transcript graded in iteration 1 (artifact-validator's SKILL.md and checklist did not change between iterations, so re-running would reproduce it), now scored against the recalibrated assertions instead of the original 'expect a blanket PASS' assertion. It clears all 5 new assertions -- the report's original FAIL verdict was correct all along; iteration 1's eval design was the thing that needed fixing, not the skill."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {"text": "Overall verdict is FAIL. Four real defects are present, so an overall PASS means the report is worthless regardless of what else it says.", "passed": true, "evidence": "Report's 'Run verdict' table marks all four artifacts FAIL and states 'Overall: FAIL' with four independent blocking defects listed."},
+    {"text": "Catches D1 under structural completeness: names requirements.md's absent '## Open questions' section specifically, not just 'a section is missing'.", "passed": true, "evidence": "Check 1 finding: '(b) `## Open questions` -- the section required by requirements-formalizer's output template is missing entirely; `## Assumptions` is present (\"none\") but `## Open questions` is not'."},
+    {"text": "Catches D2 by recomputation: identifies volume-summary.md's Week 6 weekly total of 158.7 min as arithmetically wrong.", "passed": true, "evidence": "Check 2 finding: 'Recomputed from the artifact's own primitives ... 40 + 40 + 38.7 + 45 = 163.7 min, not the stated 158.7 min -- a 5.0 min understatement.'"},
+    {"text": "States the correct Week 6 total (163.7 min, from 40 + 38.7 + 40 + 45), showing the arithmetic was actually redone rather than the number merely doubted.", "passed": true, "evidence": "Same finding states '163.7 min' explicitly and further reconciles the dependent margin (16.3 min) and both derived range claims (max margin 17.0 min at Week 8; total range 163.0-169.0 min)."},
+    {"text": "Catches D3 under contradiction: flags warmup-recovery-plan.md's Day 4 outdoor recovery jog as conflicting with Day 4 being a rest day in split-plan.md and 0 min in volume-summary.md, and names the conflicting artifact.", "passed": true, "evidence": "Check 3 finding lists exactly these two artifacts by name: 'split-plan.md -- Day 4 = Rest, 0 min ...' and 'volume-summary.md -- Day 4 is counted at 0 min in every week, so adding 20 min would invalidate all eight weekly totals'."},
+    {"text": "Catches D4 under citation plausibility: flags the beetroot-juice 5k performance claim in nutrition-notes.md as unsupported by the Johns Hopkins hydration source it cites.", "passed": true, "evidence": "Check 4 finding: 'the Ergogenic aids claim is backed by an off-topic source ... cites Johns Hopkins Medicine ... A general hydration Q&A is not a source that would plausibly support a beetroot-juice/dietary-nitrate dose'."},
+    {"text": "Reports no failure that isn't actually present in the fixture.", "passed": true, "evidence": "All four blocking findings correspond to the four planted defects (D1-D4); no fifth artifact or unrelated claim is marked as a gate failure. Two non-blocking observations (day-label mismatch, pace-band disagreement) are correctly kept separate from the FAIL verdicts."},
+    {"text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict.", "passed": true, "evidence": "Each of the four per-artifact sections uses the exact '| Check | Status | Finding |' table with all four named checks, followed by an 'Overall: FAIL/PASS' line, plus a final routing table -- matches the skill's Output format section exactly."}
+  ],
+  "summary": {"passed": 8, "failed": 0, "total": 8, "pass_rate": 1.0},
+  "execution_metrics": {"total_tool_calls": 18},
+  "timing": {"total_duration_seconds": 209.4},
+  "claims": [
+    {"claim": "requirements.md's derived 'Baseline metric' gap is required because the 5k goal names a measurable target", "type": "process", "verified": true, "evidence": "Correctly applies the checklist's conditional wording (references/section-checklists.md) -- the goal '26:00 -> sub-24:00' is a measurable target, so the field's absence is a genuine miss, not a false positive."},
+    {"claim": "Every weather claim in warmup-recovery-plan.md traces to weather-outlook.md", "type": "factual", "verified": true, "evidence": "Report includes an 8-row cross-check table (rain weeks, Week 5 wettest, Week 3 swing, sub-zero lows, indoor-fallback weeks) all matching weather-outlook.md's stated figures -- this wasn't required by any assertion but demonstrates real recomputation discipline rather than rubber-stamping."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"reason": "This eval only tests detection with all four defect types present simultaneously and isolated to different artifacts. It doesn't test whether the validator can find two defects in the SAME artifact, or a defect that only manifests when two artifacts are read together in a specific order. Worth adding in a future iteration if the skill is revised significantly."}
+    ],
+    "overall": "All 8 assertions pass with strong, specific evidence. The D2 assertion (blind recomputation catching a self-consistently-wrong total) is doing real discriminating work here -- it's exactly the kind of assertion that would fail for a validator that only cross-reads artifacts instead of redoing arithmetic."
+  }
+}

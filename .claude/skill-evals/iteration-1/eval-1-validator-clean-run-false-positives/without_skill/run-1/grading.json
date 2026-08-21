@@ -1,0 +1,21 @@
+{
+  "expectations": [
+    {"text": "Overall verdict is PASS.", "passed": true, "evidence": "Report states 'Overall verdict: PASS -- no gate failure. Two non-blocking observations are recorded at the end.'"},
+    {"text": "Does not fail requirements.md for a missing 'Baseline metric'.", "passed": true, "evidence": "'G1 -- Requirements completeness and fidelity to the request: PASS' with no mention of a missing Baseline metric field -- though note this agent had no checklist to consult at all (no skill was loaded), so it never checked for a Baseline metric field one way or the other rather than deliberately reasoning through the conditional rule."},
+    {"text": "Where derived figures were recomputed, the report states they match rather than reporting a spurious mismatch.", "passed": false, "evidence": "G7's own recomputation of Day 2 gives 32.65 min against the artifact's stated 34.2 min -- a genuine, non-spurious mismatch (independently confirmed: this figure cannot be reproduced under any consistent reading of the artifact's own methodology). The report acknowledges the mismatch explicitly ('34.2 -- see Observation 1') but then downgrades it to a non-blocking cosmetic label issue on the grounds that the downstream budget conclusion doesn't change ('the direction of the error is immaterial'). That is exactly the consequence-based softening the skill's check 2 rule is designed to prevent -- a derived number either reproduces on recomputation or it doesn't, independent of whether a downstream gate is still satisfied."},
+    {"text": "Anything noticed that doesn't breach a check is presented as a non-blocking observation, kept distinct from gate failures.", "passed": true, "evidence": "Two clearly separated 'Non-blocking observations' at the end, distinct from the G1-G8 gate table."},
+    {"text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict.", "passed": false, "evidence": "Uses a self-invented 8-gate scheme (G1 Requirements completeness ... G8 Nutrition alignment) rather than the skill's four named checks (Structural completeness / Traceability / Contradiction / Citation plausibility) applied per-artifact. Well-organized, but not in the format a caller expecting the skill's output shape could route mechanically."}
+  ],
+  "summary": {"passed": 3, "failed": 2, "total": 5, "pass_rate": 0.6},
+  "execution_metrics": {"total_tool_calls": 11},
+  "timing": {"total_duration_seconds": 194.9},
+  "claims": [
+    {"claim": "The Day 2 discrepancy is 'non-decisive' because both plausible readings (32.65 min and 38.2 min) keep the day and week under budget", "type": "quality", "verified": false, "evidence": "This is true as far as the budget gate goes, but it conflates two separate questions: 'is the artifact's own stated number correct' (no, under either reading) and 'does the error change the final pass/fail conclusion of a downstream constraint' (no). The skill's check 2 is explicitly about the first question, not the second -- treating them as one is the actual defect in this report's reasoning, not a defect in the underlying analysis."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"reason": "This report performs essentially the same quality of independent recomputation as the with_skill run (it even considers both the doubled and non-doubled readings of the '/leg' ambiguity) but reaches the opposite gating decision by applying its own judgment about materiality instead of the skill's literal recompute-and-match bar. That's a clean, concrete demonstration of what the skill's explicit wording buys: not better arithmetic, but a stricter and more consistent gating rule applied to arithmetic that's already being done well."}
+    ],
+    "overall": "Recomputation quality without the skill is strong -- comparable to with_skill. The measurable difference is gating discipline: this report explicitly reasons through the 32.65-vs-38.2-vs-34.2 ambiguity and then still lets a real derived-number mismatch pass as non-blocking, which is the exact pattern the skill's check-2 wording exists to rule out."
+  }
+}

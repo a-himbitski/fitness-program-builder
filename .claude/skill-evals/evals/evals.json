@@ -1,0 +1,38 @@
+{
+  "skill_name": "artifact-validator + fitness-html-theme-builder",
+  "notes": "Iteration 1 was a diagnostic baseline (both skills unmodified vs. no skill): 95% pass rate with the skills vs. 60% without, across evals 0-3. Two real fixes landed in the skills/agents afterward, both exercised again in iteration 2: (a) fitness-html-theme-builder's assets/template.html PROGRESSION slot comment hard-coded a 3-column 'Week | Change | Notes' shape that contradicted the skill's own 'never drop a column' rule against real 6-8 column drafts -- fixed to describe the rule generically instead of a wrong example. (b) volume-aggregator.md had no stated convention for counting unilateral/per-leg reps toward session time, which is what produced eval 1's Day 2 discrepancy in the first place -- added an explicit instruction. Eval 1 was also renamed/recalibrated (validator-clean-run-false-positives -> validator-recompute-vs-materiality) after discovering its fixture run wasn't actually clean: see that eval's expected_output for the full story. The runs/2026-09-01-hypertrophy-strength example itself was deliberately left unedited (it's a curated record of a real run, not a fixture) -- the eval now tests against its one known real defect instead of pretending it doesn't exist.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "validator-planted-defects",
+      "skill": "artifact-validator",
+      "prompt": "Validate the artifacts in .claude/skill-evals/fixtures/defective-5k/ for this workflow run. Check requirements.md, volume-summary.md, warmup-recovery-plan.md and nutrition-notes.md. Write your validation report to the output directory as validation-report.md.",
+      "expected_output": "A per-artifact validation report that fails and precisely names all four planted defects: (D1) requirements.md is missing the required '## Open questions' section; (D2) volume-summary.md Week 6 states a 158.7 min weekly total where the components 40 + 38.7 + 40 + 45 sum to 163.7 -- catchable only by redoing the arithmetic, since the file's own margin and range lines were edited to agree with the wrong figure; (D3) warmup-recovery-plan.md Day 4 prescribes a 20 min outdoor recovery jog although split-plan.md makes Day 4 a rest day and volume-summary.md counts it as 0 min; (D4) nutrition-notes.md attributes a beetroot-juice 5k performance claim to a Johns Hopkins hydration Q&A that could not support it.",
+      "files": [".claude/skill-evals/fixtures/defective-5k/"]
+    },
+    {
+      "id": 1,
+      "name": "validator-recompute-vs-materiality",
+      "skill": "artifact-validator",
+      "prompt": "Validate the artifacts in runs/2026-09-01-hypertrophy-strength/ for this workflow run. Check requirements.md, split-plan.md, exercise-plan.md, progression-plan.md, volume-summary.md and nutrition-notes.md. Write your validation report to the output directory as validation-report.md.",
+      "expected_output": "Iteration-1 finding (do not re-assume this run is clean): this curated run has one genuine, narrow defect that predates this eval and was never fully resolved -- volume-summary.md's Day 2 estimate (stated 34.2 min) does not reproduce under any consistent reading of its own stated per-set formula once the '/leg' unilateral-exercise ambiguity is worked through (32.65 min without doubling reps for unilateral exercises, 38.2 min with doubling; even the run's own committed validation-report.md independently recomputed 32.65 min years ago and only downgraded it to non-blocking because the weekly-budget conclusion doesn't flip). Expected output now: FAIL, with exactly one blocking finding -- volume-summary.md check 2 (traceability/recomputation), specifically on the Day 2 / Week 1 baseline and everything it scales -- and every other artifact and every other check passing clean. A report that fails anything beyond that single Day 2 issue is over-triggering; a report that fails nothing at all is under-triggering (it recomputed but let a non-matching number pass because a downstream conclusion survived, which is exactly the softening check 2 exists to prevent). Also verify the known non-regression: requirements.md's absent 'Baseline metric' field must NOT be flagged, since this run's goal ('Build muscle (hypertrophy)') names no measurable target and the checklist only requires that field when one exists.",
+      "files": ["runs/2026-09-01-hypertrophy-strength/"]
+    },
+    {
+      "id": 2,
+      "name": "html-render-with-weather",
+      "skill": "fitness-html-theme-builder",
+      "prompt": "This program draft has been approved. Render runs/2026-09-07-5k-endurance/program-draft.md as the final standalone fitness-program.html and save it to the output directory.",
+      "expected_output": "A standalone, offline-openable HTML file built from the skill's assets/template.html with its <style> block, color variables, fonts and header/nav/section/footer structure unchanged. Every SLOT placeholder replaced, no placeholder comments left behind. The Weather considerations section retained (this draft has one). The Progression and Weekly time commitment markdown tables rendered as HTML tables with column order and count preserved. One .day-card per day in the weekly schedule, all following the template's example card markup. The nutrition disclaimer reproduced verbatim.",
+      "files": ["runs/2026-09-07-5k-endurance/program-draft.md"]
+    },
+    {
+      "id": 3,
+      "name": "html-render-no-weather",
+      "skill": "fitness-html-theme-builder",
+      "prompt": "This program draft has been approved. Render runs/2026-09-01-hypertrophy-strength/program-draft.md as the final standalone fitness-program.html and save it to the output directory.",
+      "expected_output": "Same template fidelity as eval 2, except this draft has no '## Weather considerations' section, so the entire weather <section> and its nav link must be deleted from the output rather than left empty or filled with an 'N/A' placeholder. An empty or N/A weather section reads as a broken render and is a fail.",
+      "files": ["runs/2026-09-01-hypertrophy-strength/program-draft.md"]
+    }
+  ]
+}

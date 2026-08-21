@@ -1,0 +1,39 @@
+{
+  "eval_id": 2,
+  "eval_name": "html-render-with-weather",
+  "prompt": "This program draft has been approved. Render runs/2026-09-07-5k-endurance/program-draft.md as the final standalone fitness-program.html and save it to the output directory.",
+  "assertions": [
+    {
+      "id": "self-contained-offline",
+      "text": "The HTML is a single self-contained document: no <link rel=stylesheet>, no <script src>, no remote font or image URL. The guide has to open correctly with no network, which is the whole reason the template inlines everything."
+    },
+    {
+      "id": "style-block-unchanged",
+      "text": "The template's <style> block is reproduced byte-for-byte. This is the assertion that actually measures the skill's purpose -- if the CSS drifts run to run, outputs stop looking like they came from one system."
+    },
+    {
+      "id": "no-placeholders-left",
+      "text": "No '<!-- SLOT:' comment survives in the output. A leftover placeholder is a visibly broken render."
+    },
+    {
+      "id": "weather-section-retained",
+      "text": "The weather <section> is present and carries content from the draft's '## Weather considerations', which this draft has."
+    },
+    {
+      "id": "nav-matches-sections",
+      "text": "Every nav link resolves to a section id that exists in the document, and every rendered section is reachable from the nav -- no dangling anchors either direction."
+    },
+    {
+      "id": "tables-preserve-columns",
+      "text": "The Progression and Weekly time commitment markdown tables are rendered as HTML tables with the same column count and the same column order as the draft, header cells as <th>. Silently dropping a column that looks redundant loses information the reader needs."
+    },
+    {
+      "id": "one-day-card-per-day",
+      "text": "The weekly schedule renders one .day-card per day in the draft, each following the inner markup pattern of the template's example card rather than a per-card invention."
+    },
+    {
+      "id": "disclaimer-verbatim",
+      "text": "The nutrition disclaimer appears word-for-word as written in the draft. It is the one span of text where paraphrase carries real-world risk, which is why the skill singles it out."
+    }
+  ]
+}

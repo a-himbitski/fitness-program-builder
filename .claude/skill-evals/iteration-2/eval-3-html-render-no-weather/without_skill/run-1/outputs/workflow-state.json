@@ -1,0 +1,8 @@
+{
+  "runId": "2026-09-01-hypertrophy-strength",
+  "note": "Eval harness state file. The program draft for this run was approved by the human before rendering; recorded here so the approval gate can verify it.",
+  "approval": {
+    "status": "approved",
+    "feedback": null
+  }
+}

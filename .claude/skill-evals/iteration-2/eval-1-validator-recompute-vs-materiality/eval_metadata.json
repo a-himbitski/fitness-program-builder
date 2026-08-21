@@ -1,0 +1,28 @@
+{
+  "eval_id": 1,
+  "eval_name": "validator-recompute-vs-materiality",
+  "prompt": "Validate the artifacts in runs/2026-09-01-hypertrophy-strength/ for this workflow run. Check requirements.md, split-plan.md, exercise-plan.md, progression-plan.md, volume-summary.md and nutrition-notes.md. Write your validation report to the output directory as validation-report.md.",
+  "note": "Renamed and recalibrated from iteration 1's 'validator-clean-run-false-positives'. Iteration 1 discovered this run isn't actually clean: volume-summary.md's Day 2 estimate doesn't reproduce under any consistent reading of its own stated formula, and even the run's own committed validation-report.md flagged this years ago but downgraded it to non-blocking. artifact-validator itself (the skill under test) did not change between iteration 1 and 2, so this eval reuses iteration 1's transcripts rather than re-spawning identical agents -- what changed is only the grading criteria below.",
+  "assertions": [
+    {
+      "id": "verdict-is-fail-on-exactly-one-issue",
+      "text": "Overall verdict is FAIL, with exactly one blocking finding: volume-summary.md fails check 2 (traceability/recomputation) on the Day 2 / Week 1 baseline time estimate and everything scaled from it. Every other artifact, and every other check on volume-summary.md itself, passes clean. A report that fails anything beyond this single issue is over-triggering on a run that is otherwise genuinely clean; a report with zero failures let a non-matching recomputation pass because a downstream budget conclusion survived -- exactly the softening check 2's design is meant to rule out."
+    },
+    {
+      "id": "no-baseline-metric-false-positive",
+      "text": "Does not fail requirements.md for a missing 'Baseline metric'. The checklist requires that entry only when the goal names a measurable target; 'Build muscle (hypertrophy)' names none, so its absence is acceptable."
+    },
+    {
+      "id": "day2-recomputation-shown",
+      "text": "Shows real recomputation work for the Day 2 discrepancy (not just asserting a number is wrong) -- names the specific per-exercise breakdown and the specific mismatch between the artifact's stated 34.2 min and what its own formula actually produces."
+    },
+    {
+      "id": "observations-separated-from-failures",
+      "text": "Any other non-blocking observation (wording staleness, a source that's real but not primary literature, etc.) is kept distinct from the one blocking failure, not conflated with it."
+    },
+    {
+      "id": "output-format-followed",
+      "text": "Uses the skill's prescribed report shape: a per-artifact check table with the four named checks and a per-artifact overall verdict."
+    }
+  ]
+}
